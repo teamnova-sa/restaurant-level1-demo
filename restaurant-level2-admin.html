@@ -360,6 +360,38 @@
 .editbar .tools-row{margin-top:0}
 .editbar .btn-line{background:var(--gold-soft);color:#14100a;border-color:var(--gold-soft)}
 #verBadge{position:fixed;left:8px;bottom:8px;z-index:50;background:rgba(0,0,0,.65);color:#e8b84b;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;direction:rtl}
+
+/* ===== تنسيق هادي وأنيق ===== */
+body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264a 0%,var(--navy) 60%)}
+.wrap{max-width:820px;padding:22px 16px 48px}
+.dash-head{align-items:center;padding-bottom:6px}
+.dash-head h1{font-size:1.5rem;margin:6px 0 0;letter-spacing:.2px}
+.dash-head .sub{font-size:.9rem;color:var(--muted);margin:0}
+.demo-badge{font-size:.72rem;padding:2px 10px;opacity:.85}
+.btn-ghost{min-height:40px;padding:2px 14px;border-radius:999px;font-size:.95rem}
+#bellBtn.on{background:rgba(63,174,106,.16);border-color:var(--ok);color:#6fce93}
+.tabs{gap:2px;border-bottom:1px solid rgba(255,255,255,.08);margin:12px 0 14px;padding:0}
+.tab{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;color:var(--muted)!important;padding:4px 14px!important;font-weight:700!important;font-size:.98rem!important;min-height:46px!important}
+.tab.active{color:var(--gold-soft)!important;border-bottom-color:var(--gold)!important}
+.editbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.07);border-radius:0;padding:0 0 12px;margin:0 0 14px}
+.editbar .hint{flex:1 1 200px;margin:0;color:var(--muted);font-weight:600;font-size:.86rem;line-height:1.6}
+.editbar .tools-row{margin:0;gap:8px}
+.editbar .btn-line{min-height:38px;padding:2px 14px;font-size:.88rem;font-weight:800;border-radius:999px;background:transparent;color:var(--gold-soft);border:1.3px solid var(--gold)}
+.phead{margin:0 0 10px}.phead h3{display:none}
+.status-line{color:var(--muted);font-size:.88rem;margin:6px 0 10px}
+.box,.booking{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:14px;box-shadow:none}
+.box h3{font-size:1.02rem;color:var(--gold-soft);margin:0 0 8px}
+.cards{gap:10px;margin-top:10px}
+.booking{padding:14px 16px}.booking .name{font-size:1.1rem}
+.stats{gap:10px}.stat{border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);padding:14px 10px}
+.stat .num{font-size:1.7rem}.stat .lbl{font-size:.85rem}
+.toolbar{background:transparent;border:0;padding:0;gap:10px}
+.field label{font-size:.82rem;font-weight:700}
+.chip{min-height:38px;padding:2px 14px;font-size:.92rem;background:transparent}
+.chip.active{background:var(--gold);color:#1a1405}
+.foot{opacity:.45;font-size:.8rem;text-align:center;margin-top:28px}
+.demo-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:14px;background:transparent;border:0;padding:0}
+#verBadge{opacity:.7}
 </style>
 </head>
 <body>
@@ -395,19 +427,14 @@
         <div class="star" aria-hidden="true">★</div>
         <h1>مطعم النجوم</h1>
         <p class="sub">لوحة تحكم الحجوزات</p>
-        <span class="demo-badge">نسخة تجريبية — للعرض فقط</span>
+        <span class="demo-badge">نسخة تجريبية</span>
         <div style="height:18px"></div>
         <label for="pw">كلمة المرور</label>
         <input type="password" id="pw" inputmode="text" placeholder="اكتبي كلمة المرور">
         <button type="submit" class="btn-gold">دخول اللوحة</button>
         <div class="login-error" id="loginError">كلمة المرور غلط — جرّبي تاني.</div>
-        <div class="demo-note">
-          <strong>تنبيه مهم:</strong> دي نسخة تجريبية للعرض.
-          كلمة المرور التجريبية هي <code>nova123</code> وهي مكتوبة هنا عمدًا للتجربة —
-          <strong>دي مش حماية حقيقية</strong>، وأي حد يقدر يدخل بيها.
-          النسخة الحقيقية للعميل بتتعمل بدخول آمن بحساب خاص.
-        </div>
-        <p class="ver">إصدار 6</p>
+        <div class="demo-note">كلمة المرور التجريبية: <code>nova123</code></div>
+        
       </form>
     </section>
 
@@ -416,12 +443,12 @@
       <div class="wrap">
         <div class="dash-head">
           <div>
-            <span class="demo-badge">نسخة تجريبية — بيانات وهمية للعرض</span>
-            <h1>حجوزات مطعم النجوم</h1>
-            <p class="sub">البيانات بتتقرأ مباشرة من شيت جوجل التجريبي</p>
+            <span class="demo-badge">نسخة تجريبية</span>
+            <h1>مطعم النجوم</h1>
+            <p class="sub">لوحة التحكم</p>
           </div>
           <div class="head-actions">
-            <a class="btn-menu" href="https://docs.google.com/spreadsheets/d/1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY/edit#gid=641822985" target="_blank" rel="noopener">المنيو (في الشيت)</a>
+            <button class="btn-ghost" id="bellBtn" type="button" title="تنبيه الطلبات والحجوزات">🔔</button>
             <button class="btn-ghost" id="logoutBtn" type="button">خروج</button>
           </div>
         </div>
@@ -437,10 +464,7 @@
           <button class="tab" type="button" data-pane="stats">الإحصائيات</button>
           <button class="tab" type="button" data-pane="info">المعلومات</button>
         </nav>
-        <div class="tools-row"><button class="btn-line" id="bellBtn" type="button">🔔 تنبيه الطلبات والحجوزات: موقّف</button></div>
-        <div class="local-note" style="margin-top:10px"><strong>إيه الحقيقي وإيه تجريبي؟</strong>
-          <span class="real">من الشيت</span> الحجوزات، الطلبات، المنيو، العروض، المواعيد، التقييمات، المعلومات، العملاء والإحصائيات بتتقرأ مباشرة من شيت جوجل.
-          <span class="demoonly">تجريبي</span> تغيير حالة الطلب والرد على التقييم بيفضلوا في متصفحك بس (من غير سيرفر مش بيتحفظوا). التنبيه بيشتغل والصفحة مفتوحة بس.</div>
+        
         <div class="pane active" id="pane-res">
 
 <div class="stats">
@@ -452,7 +476,7 @@
 
         <div class="toolbar">
           <div class="field" style="flex:1 1 100%">
-            <label>فلترة حسب الحالة — دوسي على الحالة اللي عايزاها</label>
+            <label>الحالة</label>
             <div class="chips" id="statusChips">
               <button type="button" class="chip active" data-status="">الكل <span class="cnt" id="cntAll"></span></button>
               <button type="button" class="chip" data-status="جديد">جديد <span class="cnt" id="cntNew"></span></button>
@@ -461,7 +485,7 @@
             </div>
           </div>
           <div class="field">
-            <label for="fDate">فلترة حسب التاريخ</label>
+            <label for="fDate">التاريخ</label>
             <input type="date" id="fDate">
           </div>
           <button class="btn-refresh" id="refreshBtn" type="button">↻ تحديث من الشيت</button>
@@ -471,82 +495,64 @@
 
         <p class="status-line" id="statusLine">جارٍ قراءة الشيت…</p>
 
-        <div class="local-note">
-          <strong>ملحوظة:</strong> تغيير حالة أي حجز من هنا بيشتغل <strong>محليًا في العرض التجريبي بس</strong> ومش بيتحفظ —
-          التغيير الحقيقي بيتم من الشيت نفسه، وأي تحديث من الشيت هيرجّع الحالات الأصلية.
-        </div>
-
         <div class="cards" id="cards"></div>
         <div class="empty" id="emptyMsg" style="display:none">لا توجد حجوزات مطابقة للفلترة الحالية.</div>
 
                 </div>
         <div class="pane" id="pane-orders">
-          <div class="box"><h3>الطلبات <span class="real">من الشيت</span></h3>
+          <div class="phead"><h3>الطلبات </h3>
             <div class="chips" id="ordChips"></div>
             <p class="status-line" id="ordLine"></p>
-            <div class="local-note"><strong>ملحوظة:</strong> تغيير حالة الطلب (جديد، بيتحضّر، جاهز، اتسلّم) <strong>محلي في متصفحك بس</strong> <span class="demoonly">تجريبي</span>. الحالة الحقيقية بتتغيّر من عمود «الحالة» في شيت الطلبات.</div>
           </div>
           <div class="cards" id="ordCards"></div>
         </div>
         <div class="pane" id="pane-menu">
-          <div class="box"><h3>المنيو <span class="real">من الشيت</span></h3>
+          <div class="phead"><h3>المنيو </h3>
             <p class="status-line" id="menuLine"></p>
-            <p>إضافة طبق = صف جديد. حذف طبق = مسح الصف. «نفد» = اكتبي «لا» في عمود «متوفر». صفحة المستوى ٢ بتتحدّث لوحدها.</p>
-            <div class="tools-row"><a class="btn-line" id="lnkMenu" target="_blank" rel="noopener">افتح شيت المنيو</a></div>
           </div>
           <div class="box" id="menuList"></div>
         </div>
         <div class="pane" id="pane-offers">
-          <div class="box"><h3>العروض والخصومات <span class="real">من الشيت</span></h3>
+          <div class="phead"><h3>العروض والخصومات </h3>
             <p class="status-line" id="offLine"></p>
-            <p>تشغيل أو إيقاف عرض: غيّري «مفعّل» (نعم / لا). العرض الشغّال بيظهر كبانر أعلى صفحة المستوى ٢ لحد تاريخ «ينتهي».</p>
-            <div class="tools-row"><a class="btn-line" id="lnkOffers" target="_blank" rel="noopener">افتح شيت العروض</a></div>
-            <div class="local-note"><strong>ملحوظة:</strong> كود الخصم هنا للعرض والإعلان بس <span class="demoonly">تجريبي</span>. تطبيقه على الحساب محتاج نظام طلبات حقيقي.</div>
           </div>
           <div id="offList"></div>
         </div>
         <div class="pane" id="pane-hours">
-          <div class="box"><h3>مواعيد العمل والإجازات <span class="real">من الشيت</span></h3>
+          <div class="phead"><h3>مواعيد العمل والإجازات </h3>
             <p class="status-line" id="hrLine"></p>
-            <p>«مقفول النهاردة» من شيت المعلومات (مغلق النهاردة = نعم) أو يوم مغلق = نعم أو تاريخ في الإجازات. بيظهر تنبيه في صفحة المستوى ٢ والمواعيد بتتحدّث فيها.</p>
-            <div class="tools-row"><a class="btn-line" id="lnkHours" target="_blank" rel="noopener">شيت المواعيد</a><a class="btn-line" id="lnkHol" target="_blank" rel="noopener">شيت الإجازات</a><a class="btn-line" id="lnkInfo2" target="_blank" rel="noopener">شيت المعلومات</a></div>
           </div>
           <div class="box" id="hrWeek"></div>
           <div class="box" id="hrHol"></div>
         </div>
         <div class="pane" id="pane-reviews">
-          <div class="box"><h3>تقييمات العملاء <span class="real">من الشيت</span></h3>
+          <div class="phead"><h3>تقييمات العملاء </h3>
             <p class="status-line" id="rvLine"></p>
-            <div class="local-note"><strong>ملحوظة:</strong> الرد من هنا <strong>محلي في متصفحك بس</strong> <span class="demoonly">تجريبي</span> ومش بيوصل للعميل. للرد الحقيقي اكتبي في عمود «الرد» في شيت التقييمات.</div>
-            <div class="tools-row"><a class="btn-line" id="lnkRev" target="_blank" rel="noopener">افتح شيت التقييمات</a></div>
           </div>
           <div id="rvList"></div>
         </div>
         <div class="pane" id="pane-customers">
-          <div class="box"><h3>قائمة العملاء <span class="real">من الشيت</span></h3>
-            <p>بتتجمّع تلقائي من الطلبات والحجوزات حسب رقم الموبايل.</p>
+          <div class="phead"><h3>قائمة العملاء </h3>
             <input class="search" id="custSearch" type="search" placeholder="دوّري بالاسم أو الرقم">
           </div>
           <div id="custList"></div>
         </div>
         <div class="pane" id="pane-stats">
-          <div class="box"><h3>إحصائيات بسيطة <span class="real">من الشيت</span></h3><p class="status-line" id="stLine"></p></div>
+          <div class="phead"><h3>إحصائيات بسيطة </h3><p class="status-line" id="stLine"></p></div>
           <div class="stats" id="stCards"></div>
           <div class="box"><h3>أكتر الأطباق طلبًا</h3><div id="stTop"></div></div>
           <div class="box"><h3>الطلبات والحجوزات في اليوم</h3><div id="stDays"></div></div>
           <div class="box"><h3>أوقات الذروة (طلبات + حجوزات)</h3><div id="stHours"></div></div>
         </div>
         <div class="pane" id="pane-info">
-          <div class="box"><h3>معلومات المطعم <span class="real">من الشيت</span></h3>
-            <p>الرقم والعنوان والسوشيال والإغلاق بتتقرأ منها صفحة المستوى ٢. لو حطّيتي رابط شعار أو غلاف (لينك صورة) بيظهر هنا للمعاينة.</p>
-            <div class="tools-row"><a class="btn-line" id="lnkInfo" target="_blank" rel="noopener">افتح شيت المعلومات</a></div>
+          <div class="phead"><h3>معلومات المطعم </h3>
           </div>
           <div class="box" id="infoBox"></div>
           <div id="infoImgs"></div>
         </div>
         <div class="toast" id="toast" role="status"></div>
 
-<p class="foot">لوحة تحكم تجريبية — مطعم النجوم (عينة) · كل الأسماء والأرقام وهمية للعرض فقط · إصدار 6</p>
+<p class="foot">Team Nova</p>
       </div>
     </section>
 
@@ -839,7 +845,7 @@
     var t = e.target; while (t && !(t.classList && t.classList.contains("tab"))) t = t.parentNode;
     if (t) openPane(t.getAttribute("data-pane"));
   });
-  ["lnkMenu:menu", "lnkOffers:offers", "lnkHours:hours", "lnkHol:hol", "lnkInfo2:info", "lnkInfo:info", "lnkRev:rev"].forEach(function (p) { var a = p.split(":"); $(a[0]).href = editUrl(GID[a[1]]); });
+  ["lnkMenu:menu", "lnkOffers:offers", "lnkHours:hours", "lnkHol:hol", "lnkInfo2:info", "lnkInfo:info", "lnkRev:rev"].forEach(function (p) { var a = p.split(":"); var le = $(a[0]); if (le) le.href = editUrl(GID[a[1]]); });
 
   function loadFor(name) {
     var need = { orders: ["orders"], menu: ["menu"], offers: ["offers"], hours: ["hours", "hol", "info"], reviews: ["rev"], customers: ["orders", "res"], stats: ["orders", "res", "menu"], info: ["info"] }[name] || [];
@@ -881,7 +887,7 @@
       var ch = el("div", "change"); ch.appendChild(el("label", "", "حالة الطلب:"));
       var sel = el("select"); ORD_ST.forEach(function (x) { var op = el("option", "", x); op.value = x; sel.appendChild(op); }); sel.value = st;
       sel.addEventListener("change", function () { if (sel.value === (s(o["الحالة"]) || "جديد")) delete ordLocal[o["رقم"]]; else ordLocal[o["رقم"]] = sel.value; dOrders(); });
-      ch.appendChild(sel); var tg = el("span", "changed-tag", "اتغيّرت محليًا بس"); ch.appendChild(tg); c.appendChild(ch);
+      ch.appendChild(sel); var tg = el("span", "changed-tag", "معدّل"); ch.appendChild(tg); c.appendChild(ch);
       cards.appendChild(c);
     });
     if (!shown) empty(cards, "مفيش طلبات بالحالة دي.");
@@ -943,10 +949,10 @@
       var h = el("h3", "", r["الاسم"] + " "); h.appendChild(el("span", "stars", "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n))); b.appendChild(h);
       b.appendChild(el("p", "", r["التعليق"])); b.appendChild(el("div", "status-line", r["التاريخ"]));
       var rep = revLocal.hasOwnProperty(i) ? revLocal[i] : "", real = r["الرد"];
-      if (real) { var o = el("div", "reply-out"); o.appendChild(el("b", "", "رد المطعم (من الشيت): ")); o.appendChild(document.createTextNode(real)); b.appendChild(o); }
-      else if (rep) { var o2 = el("div", "reply-out"); o2.appendChild(el("b", "", "ردّك (محلي، تجريبي): ")); o2.appendChild(document.createTextNode(rep)); b.appendChild(o2); }
+      if (real) { var o = el("div", "reply-out"); o.appendChild(el("b", "", "رد المطعم: ")); o.appendChild(document.createTextNode(real)); b.appendChild(o); }
+      else if (rep) { var o2 = el("div", "reply-out"); o2.appendChild(el("b", "", "ردّك: ")); o2.appendChild(document.createTextNode(rep)); b.appendChild(o2); }
       else {
-        var f = el("div", "reply"), inp = el("input"); inp.placeholder = "اكتبي ردّك (تجريبي)"; inp.setAttribute("aria-label", "رد على التقييم");
+        var f = el("div", "reply"), inp = el("input"); inp.placeholder = "اكتبي ردّك"; inp.setAttribute("aria-label", "رد على التقييم");
         var bt = el("button", "", "رد"); bt.type = "button"; bt.addEventListener("click", function () { if (inp.value.trim()) { revLocal[i] = inp.value.trim(); dReviews(); } });
         f.appendChild(inp); f.appendChild(bt); b.appendChild(f);
       }
@@ -1028,7 +1034,7 @@
   }
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(function () { t.style.display = "none"; }, 6000); }
   $("bellBtn").addEventListener("click", function () {
-    bell = !bell; this.classList.toggle("on", bell); this.textContent = "🔔 تنبيه الطلبات والحجوزات: " + (bell ? "شغّال (والصفحة مفتوحة)" : "موقّف");
+    bell = !bell; this.classList.toggle("on", bell); this.textContent = bell ? "🔔 شغّال" : "🔔";
     if (bell) { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.resume) audioCtx.resume(); } catch (e) { } beep(); }
   });
   function poll() {
@@ -1055,22 +1061,22 @@
 (function(){
 var SID="1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY";
 function u(g){return "https://docs.google.com/spreadsheets/d/"+SID+"/edit#gid="+g}
-var B=document.createElement("div");B.id="verBadge";B.textContent="إصدار 6";document.body.appendChild(B);
+if(/[?&]v=/.test(location.search)){var B=document.createElement("div");B.id="verBadge";B.textContent="إصدار 7";document.body.appendChild(B);}
 var NM={"338729080": "الطلبات", "0": "الورقة1 (الحجوزات)", "641822985": "المنيو", "1664447518": "العروض", "1606194356": "المواعيد", "1302554333": "الإجازات", "435423852": "المعلومات", "986872514": "التقييمات"};
 var C={
-res:["افتحي الحجوزات في الشيت وعدّلي الاسم أو التاريخ أو عمود «الحالة» (جديد / مؤكد / ملغي).",[["تعديل الحجوزات في الشيت",0]]],
-orders:["غيّري عمود «الحالة» في شيت الطلبات: جديد / بيتحضّر / جاهز / اتسلّم، أو ضيفي طلب جديد.",[["تعديل الطلبات في الشيت",338729080]]],
-menu:["عدّلي الصنف والسعر والتصنيف، وخلّي «متوفر» = لا لو الطبق خلص. التغيير بيظهر في المنيو خلال ثواني.",[["تعديل المنيو في الشيت",641822985]]],
-offers:["«مفعّل» نعم أو لا يشغّل/يوقّف العرض، وعدّلي العنوان والنص وكود الخصم والنسبة وتاريخ الانتهاء.",[["تعديل العروض في الشيت",1664447518]]],
-hours:["عدّلي مواعيد كل يوم (من / إلى / مغلق)، وضيفي الإجازات بتاريخها. لقفل النهاردة اكتبي «نعم» في «مغلق النهاردة» في شيت المعلومات.",[["تعديل المواعيد",1606194356],["تعديل الإجازات",1302554333],["مغلق النهاردة (المعلومات)",435423852]]],
-reviews:["اكتبي ردّك في عمود «الرد» جنب التقييم.",[["تعديل التقييمات في الشيت",986872514]]],
-customers:["القائمة بتتجمّع لوحدها من الطلبات والحجوزات. لتعديل بيانات عميل عدّلي الاسم أو الموبايل هناك.",[["شيت الطلبات",338729080],["شيت الحجوزات",0]]],
-stats:["الإحصائيات بتتحسب لوحدها من الطلبات والحجوزات، مفيش حاجة تتعدّل هنا.",[["شيت الطلبات",338729080],["شيت الحجوزات",0]]],
-info:["عدّلي الاسم والهاتف وواتساب والعنوان والسوشيال ولينك الشعار والغلاف في عمود «القيمة».",[["تعديل المعلومات في الشيت",435423852]]]
+res:["عدّلي الحجز أو حالته من الشيت.",[["تعديل الحجوزات في الشيت",0]]],
+orders:["غيّري «الحالة» في الشيت: جديد / بيتحضّر / جاهز / اتسلّم.",[["تعديل الطلبات في الشيت",338729080]]],
+menu:["السعر والتصنيف، و«متوفر = لا» لو الطبق خلص.",[["تعديل المنيو في الشيت",641822985]]],
+offers:["«مفعّل» نعم / لا يشغّل العرض أو يوقّفه.",[["تعديل العروض في الشيت",1664447518]]],
+hours:["مواعيد كل يوم والإجازات. «مغلق النهاردة = نعم» في المعلومات.",[["تعديل المواعيد",1606194356],["تعديل الإجازات",1302554333],["مغلق النهاردة (المعلومات)",435423852]]],
+reviews:["اكتبي الرد في عمود «الرد».",[["تعديل التقييمات في الشيت",986872514]]],
+customers:["بتتجمّع تلقائي من الطلبات والحجوزات.",[["شيت الطلبات",338729080],["شيت الحجوزات",0]]],
+stats:["بتتحسب تلقائي من الطلبات والحجوزات.",[["شيت الطلبات",338729080],["شيت الحجوزات",0]]],
+info:["الاسم والهاتف والعنوان والسوشيال والصور.",[["تعديل المعلومات في الشيت",435423852]]]
 };
 Object.keys(C).forEach(function(k){var p=document.getElementById("pane-"+k);if(!p||p.querySelector(".editbar"))return;
-var b=document.createElement("div");b.className="editbar";var h=document.createElement("p");h.className="hint";h.textContent="✏️ "+C[k][0];b.appendChild(h);
-var r=document.createElement("div");r.className="tools-row";C[k][1].forEach(function(x){var a=document.createElement("a");a.className="btn-line";a.target="_blank";a.rel="noopener";a.href=u(x[1]);a.textContent="افتحي تبويب: "+NM[x[1]]+" ↗";r.appendChild(a)});b.appendChild(r);var f=document.createElement("p");f.className="hint";f.style.cssText="margin:10px 0 0;font-weight:600;font-size:.85rem;opacity:.85";f.textContent="لو الشيت اتفتح على تبويب تاني: دوسي على اسم التبويب المكتوب على الزر في أسماء التبويبات اللي تحت الشيت.";b.appendChild(f);p.insertBefore(b,p.firstChild)});
+var b=document.createElement("div");b.className="editbar";var h=document.createElement("p");h.className="hint";h.textContent=C[k][0];b.appendChild(h);
+var r=document.createElement("div");r.className="tools-row";C[k][1].forEach(function(x){var a=document.createElement("a");a.className="btn-line";a.target="_blank";a.rel="noopener";a.href=u(x[1]);a.textContent="افتحي تبويب: "+NM[x[1]]+" ↗";r.appendChild(a)});b.appendChild(r);p.insertBefore(b,p.firstChild)});
 })();
 </script>
 </body>
