@@ -638,40 +638,61 @@ resize();sync();}
 
 </script>
 <script>
-/* Live menu: rows in the sheet tab "المنيو" (name, price, category, available) show up as dishes.
-   Existing dishes with the same name are skipped. Read-only, no keys. */
+/* Live menu: the Google Sheet tab "المنيو" is the menu. Columns: الصنف, السعر, التصنيف, متوفر, الوصف, الشارة.
+   Add a row = dish appears. Delete a row = dish disappears. Edit = updates. Read-only, no keys.
+   If the sheet cannot be read, the menu written in this page stays as the fallback. */
 (function(){
 var URL="https://docs.google.com/spreadsheets/d/1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY/export?format=csv&gid=641822985";
+var IDS={"مقبلات":"starters","أطباق رئيسية":"mains","مشويات":"grills","مشروبات":"drinks","حلويات":"sweets"};
+var last=null,busy=false,io=null;
 function csv(t){var r=[],row=[],f="",q=false,i,c;for(i=0;i<t.length;i++){c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(f);r.push(row);row=[];f=""}else f+=c}
 if(f!==""||row.length){row.push(f);r.push(row)}return r}
 function norm(s){return String(s||"").replace(/\s+/g," ").trim()}
-function run(){
-var wrap=document.getElementById("menuwrap");if(!wrap||!window.fetch)return;
-fetch(URL,{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
-if(!t)return;var rows=csv(t).slice(1);
-var have={};[].forEach.call(wrap.querySelectorAll(".item h4"),function(h){have[norm(h.textContent)]=1});
-var secs={};[].forEach.call(wrap.querySelectorAll("section.cat"),function(s){var h=s.querySelector(".ch");if(h)secs[norm(h.textContent)]=s});
-var chips=document.querySelector("#chips .wrap");var n=0;
-rows.forEach(function(r){
-var name=norm(r[0]),price=parseFloat(String(r[1]||"").replace(/[^\d.]/g,"")),cat=norm(r[2]),av=norm(r[3]);
-if(!name||!isFinite(price)||price<=0||have[name])return;
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function parse(t){
+var rows=csv(t);if(!rows.length)return[];
+var H=rows[0].map(norm),ix=function(n,d){var k=H.indexOf(n);return k<0?d:k};
+var a=ix("الصنف",0),b=ix("السعر",1),c=ix("التصنيف",2),d=ix("متوفر",3),e=ix("الوصف",4),g=ix("الشارة",5),out=[];
+rows.slice(1).forEach(function(r){
+var name=norm(r[a]),price=parseFloat(String(r[b]||"").replace(/[^\d.]/g,"")),av=norm(r[d]);
+if(!name||!isFinite(price)||price<=0)return;
 if(av==="لا"||av==="no"||av==="0")return;
-if(!cat)cat="أطباق رئيسية";
-var sec=secs[cat];
-if(!sec){sec=document.createElement("section");sec.className="cat";sec.id="sheet-"+Object.keys(secs).length;
-var h3=document.createElement("h3");h3.className="ch";h3.textContent=cat;sec.appendChild(h3);sec.appendChild(document.createElement("ul"));wrap.appendChild(sec);secs[cat]=sec;
-if(chips){var a=document.createElement("a");a.href="#"+sec.id;a.textContent=cat;chips.appendChild(a)}}
-var ul=sec.querySelector("ul");
-var li=document.createElement("li");li.className="item";
-var it=document.createElement("div");it.className="it";var h4=document.createElement("h4");h4.textContent=name;it.appendChild(h4);
-var side=document.createElement("div");side.className="side";
-var pr=document.createElement("span");pr.className="price";pr.appendChild(document.createTextNode(String(price)));var sm=document.createElement("small");sm.textContent=" ر.س";pr.appendChild(sm);
-var ad=document.createElement("a");ad.className="add";ad.target="_blank";ad.rel="noopener";
-ad.href="https://wa.me/966500000000?text="+encodeURIComponent("السلام عليكم، حابب أطلب: "+name+" (طلب تجريبي)");
-ad.setAttribute("aria-label","اطلب "+name+" عبر واتساب");ad.textContent="اطلب +";
-side.appendChild(pr);side.appendChild(ad);li.appendChild(it);li.appendChild(side);ul.appendChild(li);have[name]=1;n++});
-}).catch(function(){})}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+out.push({name:name,price:price,cat:norm(r[c])||"أطباق رئيسية",desc:norm(r[e]),tag:norm(r[g])})});
+return out}
+function render(items){
+var wrap=document.getElementById("menuwrap"),chips=document.querySelector("#chips .wrap");if(!wrap)return;
+var order=[],by={};items.forEach(function(it){if(!by[it.cat]){by[it.cat]=[];order.push(it.cat)}by[it.cat].push(it)});
+while(wrap.firstChild)wrap.removeChild(wrap.firstChild);
+if(chips)while(chips.firstChild)chips.removeChild(chips.firstChild);
+order.forEach(function(cat,n){
+var sec=el("section","cat"),id=IDS[cat]||("sheet-"+n);sec.id=id;sec.appendChild(el("h3","ch",cat));
+var ul=el("ul");
+by[cat].forEach(function(it){
+var li=el("li","item"),box=el("div","it"),h4=el("h4",null,it.name);
+if(it.tag)h4.appendChild(el("span","pop",it.tag));
+box.appendChild(h4);if(it.desc)box.appendChild(el("p",null,it.desc));
+var side=el("div","side"),pr=el("span","price",String(it.price));pr.appendChild(el("small",null," ر.س"));
+var ad=el("a","add","اطلب +");ad.target="_blank";ad.rel="noopener";
+ad.href="https://wa.me/966500000000?text="+encodeURIComponent("السلام عليكم، حابب أطلب: "+it.name+" (طلب تجريبي)");
+ad.setAttribute("aria-label","اطلب "+it.name+" عبر واتساب");
+side.appendChild(pr);side.appendChild(ad);li.appendChild(box);li.appendChild(side);ul.appendChild(li)});
+sec.appendChild(ul);wrap.appendChild(sec);
+if(chips){var ch=el("a",null,cat);ch.href="#"+id;chips.appendChild(ch)}});
+if("IntersectionObserver" in window){
+if(io)io.disconnect();
+io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){[].forEach.call(document.querySelectorAll("#chips a"),function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
+[].forEach.call(wrap.querySelectorAll(".cat"),function(s){io.observe(s)})}}
+function load(){
+if(busy||!window.fetch)return;busy=true;
+fetch(URL+"&t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
+busy=false;if(!t||t===last)return;
+var items=parse(t);if(!items.length)return;
+last=t;render(items)}).catch(function(){busy=false})}
+function start(){load();
+setInterval(function(){if(!document.hidden)load()},20000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
+window.addEventListener("focus",load);window.addEventListener("pageshow",load)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
 
