@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
@@ -354,6 +355,11 @@
       .real { color: #6fce93; border: 1px solid var(--ok); }
       .demoonly { color: #f0c36a; border: 1px solid var(--gold); }
 
+.editbar{background:rgba(232,184,75,.10);border:1.5px solid var(--gold-soft);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.editbar .hint{margin:0 0 10px;color:var(--text);font-weight:700;line-height:1.7;font-size:.95rem}
+.editbar .tools-row{margin-top:0}
+.editbar .btn-line{background:var(--gold-soft);color:#14100a;border-color:var(--gold-soft)}
+#verBadge{position:fixed;left:8px;bottom:8px;z-index:50;background:rgba(0,0,0,.65);color:#e8b84b;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;direction:rtl}
 </style>
 </head>
 <body>
@@ -401,7 +407,7 @@
           <strong>دي مش حماية حقيقية</strong>، وأي حد يقدر يدخل بيها.
           النسخة الحقيقية للعميل بتتعمل بدخول آمن بحساب خاص.
         </div>
-        <p class="ver">إصدار 4</p>
+        <p class="ver">إصدار 5</p>
       </form>
     </section>
 
@@ -540,7 +546,7 @@
         </div>
         <div class="toast" id="toast" role="status"></div>
 
-<p class="foot">لوحة تحكم تجريبية — مطعم النجوم (عينة) · كل الأسماء والأرقام وهمية للعرض فقط · إصدار 4</p>
+<p class="foot">لوحة تحكم تجريبية — مطعم النجوم (عينة) · كل الأسماء والأرقام وهمية للعرض فقط · إصدار 5</p>
       </div>
     </section>
 
@@ -1044,6 +1050,27 @@
   setTimeout(function () { clearInterval(_t); }, 60000);
 })();
 
+</script>
+<script>
+(function(){
+var SID="1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY";
+function u(g){return "https://docs.google.com/spreadsheets/d/"+SID+"/edit?gid="+g}
+var B=document.createElement("div");B.id="verBadge";B.textContent="إصدار 5";document.body.appendChild(B);
+var C={
+res:["افتحي الحجوزات في الشيت وعدّلي الاسم أو التاريخ أو عمود «الحالة» (جديد / مؤكد / ملغي).",[["تعديل الحجوزات في الشيت",0]]],
+orders:["غيّري عمود «الحالة» في شيت الطلبات: جديد / بيتحضّر / جاهز / اتسلّم، أو ضيفي طلب جديد.",[["تعديل الطلبات في الشيت",338729080]]],
+menu:["عدّلي الصنف والسعر والتصنيف، وخلّي «متوفر» = لا لو الطبق خلص. التغيير بيظهر في المنيو خلال ثواني.",[["تعديل المنيو في الشيت",641822985]]],
+offers:["«مفعّل» نعم أو لا يشغّل/يوقّف العرض، وعدّلي العنوان والنص وكود الخصم والنسبة وتاريخ الانتهاء.",[["تعديل العروض في الشيت",1664447518]]],
+hours:["عدّلي مواعيد كل يوم (من / إلى / مغلق)، وضيفي الإجازات بتاريخها. لقفل النهاردة اكتبي «نعم» في «مغلق النهاردة» في شيت المعلومات.",[["تعديل المواعيد",1606194356],["تعديل الإجازات",1302554333],["مغلق النهاردة (المعلومات)",435423852]]],
+reviews:["اكتبي ردّك في عمود «الرد» جنب التقييم.",[["تعديل التقييمات في الشيت",986872514]]],
+customers:["القائمة بتتجمّع لوحدها من الطلبات والحجوزات. لتعديل بيانات عميل عدّلي الاسم أو الموبايل هناك.",[["شيت الطلبات",338729080],["شيت الحجوزات",0]]],
+stats:["الإحصائيات بتتحسب لوحدها من الطلبات والحجوزات، مفيش حاجة تتعدّل هنا.",[["شيت الطلبات",338729080],["شيت الحجوزات",0]]],
+info:["عدّلي الاسم والهاتف وواتساب والعنوان والسوشيال ولينك الشعار والغلاف في عمود «القيمة».",[["تعديل المعلومات في الشيت",435423852]]]
+};
+Object.keys(C).forEach(function(k){var p=document.getElementById("pane-"+k);if(!p||p.querySelector(".editbar"))return;
+var b=document.createElement("div");b.className="editbar";var h=document.createElement("p");h.className="hint";h.textContent="✏️ "+C[k][0];b.appendChild(h);
+var r=document.createElement("div");r.className="tools-row";C[k][1].forEach(function(x){var a=document.createElement("a");a.className="btn-line";a.target="_blank";a.rel="noopener";a.href=u(x[1]);a.textContent=x[0]+" ↗";r.appendChild(a)});b.appendChild(r);p.insertBefore(b,p.firstChild)});
+})();
 </script>
 </body>
 </html>
