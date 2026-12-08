@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<script>try{var q=/[?&]lang=(en|ar)/.exec(location.search);if(q)localStorage.setItem("nj_lang",q[1]);if(localStorage.getItem("nj_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
+
 <meta name="theme-color" content="#0b1730">
 <title>مطعم النجوم | المستوى الثاني</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -272,6 +274,17 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.09),0 0 .35em .06em rgb(0 0 0/.55);-
 .lgd{--lgd-tint:#13264a;--lgd-card:rgba(11,23,48,.94);--lgd-halo:rgba(9,18,42,.9);--lgd-ink:#f6f2e8}
 @media(max-width:899px){.titlewrap{margin-bottom:calc(clamp(170px,40vw,300px) + 26px)}.dish{top:100%!important;margin-top:14px!important}}
 </style>
+<style>
+.topr{display:flex;align-items:center;gap:10px}
+.langbtn{min-height:44px;min-width:52px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(11,23,48,.45);color:#fff;font:700 14px Cairo,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.langbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html[lang=en] .m{direction:ltr;text-align:left}
+html[lang=en] .m i{text-align:right}
+html[lang=en] .wfab{inset-inline-start:auto;inset-inline-end:14px;flex-direction:row-reverse}
+html[lang=en] .logo,html[lang=en] .pill,.langbtn{white-space:nowrap}
+html[lang=en] #gt{display:flex;flex-direction:column-reverse;align-items:center}
+html[lang=en] .icard p[style*="text-align"]{text-align:left!important}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -286,7 +299,7 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.09),0 0 .35em .06em rgb(0 0 0/.55);-
 
 <header class="hero" id="home">
 <div class="hero-bg" role="img" aria-label="طبق لحم على صينية نحاسية"></div>
-<div class="top"><span class="logo"><svg style="color:#f5d67b"><use href="#s-star"/></svg>النجوم</span><a class="pill" href="#book">احجز طاولة</a></div>
+<div class="top"><span class="logo"><svg style="color:#f5d67b"><use href="#s-star"/></svg>النجوم</span><span class="topr"><button class="langbtn" id="langbtn" type="button" lang="en" aria-label="Switch to English">EN</button><a class="pill" href="#book">احجز طاولة</a></span></div>
 <span class="kick">مأكولات عربية وسعودية</span>
 <div class="titlewrap">
 <h1 class="giant" id="gt"><span>مطعم</span> <span>النجوم</span></h1>
@@ -810,6 +823,90 @@ if(bub&&window.MutationObserver){new MutationObserver(function(ms){ms.forEach(fu
 document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.lgd-link');if(!l)return;var ic=l.querySelector('.lgd-icon');if(ic)gsap.fromTo(ic,{scale:.7,rotation:-14},{scale:1,rotation:0,duration:.7,ease:'elastic.out(1,.45)',overwrite:true});});
 var w=document.querySelector('.wfab a.btn')||document.querySelector('.wfab');if(w){var t=gsap.timeline({repeat:-1,repeatDelay:12,delay:6});t.to(w,{rotation:-5,duration:.12}).to(w,{rotation:5,duration:.12}).to(w,{rotation:0,duration:.4,ease:'elastic.out(1,.5)'});}}
 if(document.readyState==='complete')go();else addEventListener('load',go);})();
+</script>
+<script>
+/* Language switch: Arabic (default) / English. Arabic text stays in the page; English is layered on top.
+   Sources, in order: built-in fallback dictionary, then the sheet tab "ترجمات", then the English columns on المنيو / العروض / الإجازات / المعلومات.
+   An empty English cell falls back to the Arabic text. */
+(function(){
+var SID="1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY",TABS={tr:1713631754,menu:641822985,offers:1664447518,hol:1302554333,info:435423852};
+var EMB={"جاري تجهيز المطبخ...":"Getting the kitchen ready...","النجوم":"Al Nujoom","مطعم":"Restaurant","مطعم النجوم":"Al Nujoom Restaurant","مطعم النجوم | المستوى الثاني":"Al Nujoom Restaurant | Level 2","احجز طاولة":"Book a table","مأكولات عربية وسعودية":"Arabic & Saudi cuisine","طازج يوميًا":"Fresh daily","نار هادئة":"Slow-cooked","اختر من المنيو واطلب مباشرة على واتساب، أو احجز طاولتك في ثوانٍ.":"Pick from the menu and order straight on WhatsApp, or book your table in seconds.","اطلب عبر واتساب":"Order on WhatsApp","📍 الموقع على الخريطة":"📍 Find us on the map","١٢ ظهرًا – ١ بعد منتصف الليل":"12 PM – 1 AM","توصيل واستلام":"Delivery & pickup","من نحن":"About us","أكل بيتي بروح المطعم":"Home cooking, restaurant spirit","نبدأ من مكونات طازجة وطرق طبخ تقليدية، ونقدّمها في مكان دافئ يناسب العائلة والأصدقاء. كل طبق يتحضر عند الطلب.":"We start with fresh ingredients and traditional cooking, and serve it in a warm place for family and friends. Every dish is made to order.","اطلب الآن عبر واتساب":"Order now on WhatsApp","تم، فتحنا لك واتساب":"Done, WhatsApp is open","يفتح رسالة جاهزة على واتساب.":"Opens a ready-made WhatsApp message.","التجربة":"The experience","أكل يريّح":"Food that comforts","مكونات طازجة":"Fresh ingredients","على الفحم":"Charcoal-grilled","بدون مواد حافظة":"No preservatives","وصفات العائلة":"Family recipes","تحضير عند الطلب":"Made to order","طعم أصلي":"Authentic taste","سفرة النجوم للعائلة":"Al Nujoom Family Feast","مقبلات متنوعة وخبز طازج تكفي ٤ أشخاص، ١٨٠ ر.س":"Assorted starters and fresh bread for 4 people, 180 SAR","اطلب السفرة":"Order the feast","المنيو":"Menu","اختر واطلب":"Choose and order","اضغط \"اطلب +\" بجانب أي طبق وتفتح لك رسالة واتساب جاهزة.":"Tap \"Order +\" next to any dish and a ready-made WhatsApp message opens.","مقبلات":"Starters","أطباق رئيسية":"Main dishes","مشويات":"Grills","مشروبات":"Drinks","حلويات":"Desserts","ر.س":"SAR","اطلب +":"Order +","الأكثر طلبًا":"Most ordered","العروض":"Offers","عروض اليوم":"Today's offers","عروض سارية اليوم — تُحدَّث من لوحة التحكم.":"Today's active offers, updated from the dashboard.","لا توجد عروض سارية اليوم — تابعنا قريبًا.":"No offers today. Check back soon.","التوصيل":"Delivery","من المطبخ لبيتك سخن":"From our kitchen to your door, hot","نوصّل لأحياء الرياض الشمالية خلال ٤٥ دقيقة تقريبًا (أمثلة).":"We deliver to northern Riyadh neighborhoods in about 45 minutes (examples).","المطبخ":"Kitchen","حي النخيل":"Al Nakheel District","بيتك":"Your home","دقيقة تقريبًا":"minutes approx.","أحياء":"neighborhoods","١٢ ر.س":"12 SAR","رسوم التوصيل":"Delivery fee","كيف تحجز":"How to book","حجزك في محادثة واحدة":"Your booking in one chat","بدون تطبيق ولا تسجيل. تكتب طلبك، ونرد عليك ونأكد.":"No app, no sign-up. You type your request, we reply and confirm.","رسالة جاهزة تُملأ من النموذج":"A ready message filled in from the form","رد سريع وتأكيد باسمك":"A quick reply, confirmed in your name","طلبات خاصة: مناسبة، كرسي أطفال، جلسة خارجية":"Special requests: occasion, child seat, outdoor seating","احجز الآن":"Book now","ن":"N","متصل الآن":"Online now","السلام عليكم، أبغى طاولة لـ٤ أشخاص الليلة الساعة ٧":"Hello, I'd like a table for 4 tonight at 7","٦:٤٢":"6:42","وعليكم السلام وأهلًا فيك. الساعة ٧ متاحة. تفضّل جلسة داخلية أو خارجية؟":"Hello and welcome. 7 PM is available. Would you prefer indoor or outdoor seating?","٦:٤٣":"6:43","داخلية لو سمحت، وعندنا طفل صغير":"Indoor please, and we have a small child","تم الحجز باسمك، وجهزنا كرسي أطفال. بانتظارك":"Booked in your name, and we've set up a child seat. See you soon","٦:٤٤":"6:44","ممتاز، شكرًا لكم":"Great, thank you","الحجز":"Booking","احجز طاولتك":"Book your table","املأ البيانات وسنفتح لك رسالة واتساب جاهزة. الحجز يتأكد بعد ردنا عليك.":"Fill in the details and we'll open a ready WhatsApp message. Your booking is confirmed once we reply.","الاسم":"Name","التاريخ":"Date","الوقت":"Time","١٢:٠٠ ظهرًا":"12:00 PM","٢:٠٠ ظهرًا":"2:00 PM","٤:٠٠ عصرًا":"4:00 PM","٧:٠٠ مساءً":"7:00 PM","٩:٠٠ مساءً":"9:00 PM","١١:٠٠ مساءً":"11:00 PM","عدد الأشخاص":"Number of guests","١٠ أو أكثر":"10 or more","ملاحظات (اختياري)":"Notes (optional)","أرسل طلب الحجز عبر واتساب":"Send booking request on WhatsApp","سيفتح واتساب برسالة جاهزة بتفاصيل الحجز، وتأكيد الحجز يوصلك من المطعم.":"WhatsApp opens with a ready message with your booking details. The restaurant confirms your booking there.","العنوان":"Address","الرياض، حي النخيل":"Riyadh, Al Nakheel District","افتح في خرائط جوجل":"Open in Google Maps","ساعات العمل":"Opening hours","يوميًا من ١٢ ظهرًا حتى ١ بعد منتصف الليل":"Daily, 12 PM to 1 AM","واتساب":"WhatsApp","راسلنا":"Message us","الرئيسية":"Home","احجز":"Book","التنقل الرئيسي":"Main navigation","لوحة التحكم":"Dashboard","تيم نوفا":"Team Nova","محتاج مساعدة؟ كلمنا على واتساب":"Need help? Chat with us on WhatsApp","طبق لحم على صينية نحاسية":"Meat dish on a copper tray","طبق أرز ولحم بالليمون":"Rice and meat dish with lemon","سفرة مقبلات":"Starters spread","كنافة":"Kunafa","مشاوي":"Grills","مائدة":"Dining table","طبق مندي دجاج":"Chicken mandi dish","سفرة النجوم":"Al Nujoom feast","سفرة مقبلات متنوعة":"Assorted starters spread","أقسام المنيو":"Menu sections","مسار التوصيل":"Delivery route","مثال لمحادثة حجز":"Example booking chat","اسمك":"Your name","مناسبة، كرسي أطفال، جلسة خارجية...":"Occasion, child seat, outdoor seating...","راسلنا على واتساب":"Message us on WhatsApp","إغلاق":"Close","السلام عليكم، حابب أطلب من مطعم النجوم":"Hello, I'd like to order from Al Nujoom Restaurant","السلام عليكم، حابب أطلب سفرة النجوم للعيلة":"Hello, I'd like to order the Al Nujoom Family Feast","السلام عليكم، عندي استفسار عن مطعم النجوم":"Hello, I have a question about Al Nujoom Restaurant","السلام عليكم، محتاج مساعدة":"Hello, I need some help","السبت":"Saturday","الأحد":"Sunday","الاثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","مغلق":"Closed","حمص بالطحينة":"Hummus with Tahini","متبل باذنجان":"Mutabbal","سمبوسة لحم (٦ قطع)":"Beef Samosas (6 pcs)","شوربة عدس":"Lentil Soup","كبسة لحم":"Lamb Kabsa","مندي دجاج":"Chicken Mandi","مفطح صغير":"Small Mufattah","سمك مشوي":"Grilled Fish","مشاوي مشكلة":"Mixed Grill","شيش طاووق":"Shish Tawook","كباب لحم":"Beef Kebab","قهوة سعودية":"Saudi Coffee","شاي كرك":"Karak Tea","عصير ليمون نعناع":"Lemon Mint Juice","مياه معدنية":"Mineral Water","كنافة بالجبن":"Cheese Kunafa","أم علي":"Umm Ali","تمر مع آيس كريم":"Dates with Ice Cream","رز بالزعفران ولحم":"Saffron Rice with Lamb","سلطة النجوم":"Al Nujoom Salad","رز بالخلطة":"Spiced Rice","رز بالخلطه":"Spiced Rice","حمص كريمي بزيت الزيتون والبابريكا":"Creamy hummus with olive oil and paprika","باذنجان مشوي مع طحينة وثوم":"Grilled eggplant with tahini and garlic","مقرمشة، محشوة لحم وبصل":"Crispy, filled with beef and onion","شوربة العدس الشعبية مع الليمون":"Classic lentil soup with lemon","أرز بسمتي بالبهارات مع لحم ضأن طري":"Spiced basmati rice with tender lamb","دجاج مدخّن على الفحم مع أرز المندي":"Charcoal-smoked chicken with mandi rice","لحم ضأن لشخصين مع أرز وصلصة الدقوس":"Lamb for two with rice and daqqus sauce","سمك طازج بتتبيلة الليمون والأعشاب":"Fresh fish with lemon and herb marinade","كباب وشيش طاووق وريش مع خبز وسلطة":"Kebab, shish tawook and lamb chops with bread and salad","قطع دجاج متبّلة على الفحم":"Marinated chicken pieces grilled over charcoal","كباب مفروم بالبقدونس والبصل":"Minced beef kebab with parsley and onion","قهوة بالهيل والزعفران":"Coffee with cardamom and saffron","شاي بالحليب والهيل":"Milk tea with cardamom","طازج ومنعش":"Fresh and refreshing","ساخنة مع القطر":"Served hot with syrup","بالمكسرات والقشطة":"With nuts and cream","تمر سكري مع آيس كريم الفانيلا":"Sukkari dates with vanilla ice cream"};
+var D=EMB,LANG="ar",root=document.documentElement,orig=new WeakMap(),aorig=new WeakMap(),mt=0,last=0,poll=0;
+try{var q=/[?&]lang=(en|ar)/.exec(location.search);if(q)localStorage.setItem("nj_lang",q[1]);LANG=localStorage.getItem("nj_lang")==="en"?"en":"ar"}catch(e){}
+function norm(s){return String(s==null?"":s).replace(/\s+/g," ").trim()}
+function dg(s){return s.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/٪/g,"%")}
+function ft(t){var m=/^(\d{1,2}):(\d{2})$/.exec(norm(t));if(!m)return t;var h=+m[1],ap=h>=12&&h<24?"PM":"AM";h=h%12||12;return h+":"+m[2]+" "+ap}
+function lk(k){var v=D[k];return v==null||v===""?null:v}
+var DAYS=/^(السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة) /;
+function tr(s){
+ var k=norm(s);if(!k)return null;var v=lk(k);if(v!=null)return v;var m,x;
+ if(k.indexOf("🎁 ")===0){var b=k.slice(3),c="";if(m=/^(.*) · كود: (.*)$/.exec(b)){b=m[1];c=m[2]}return "🎁 "+b.split(" — ").map(function(p){return lk(norm(p))||p}).join(" — ")+(c?" · Code: "+c:"")}
+ if(k.indexOf("⛔ ")===0){x=tr(k.slice(2));return x?"⛔ "+x:null}
+ if(m=/^كود: (.*)$/.exec(k))return "Code: "+m[1];
+ if(m=/^ينتهي: (.*)$/.exec(k))return "Ends: "+m[1];
+ if(m=/^السلام عليكم، حابب أطلب: (.+)$/.exec(k))return "Hello, I'd like to order: "+(lk(m[1])||m[1]);
+ if(m=/^اطلب (.+) عبر واتساب$/.exec(k))return "Order "+(lk(m[1])||m[1])+" on WhatsApp";
+ if(m=/^إجازة النهاردة: ?(.*)$/.exec(k))return "Closed today"+(m[1]?": "+(lk(m[1])||m[1]):"");
+ if(m=/^إحنا مقفولين النهاردة \((.+)\)، وهنفتح بكرة بإذن الله$/.exec(k))return "We're closed today ("+(lk(m[1])||m[1])+"), back tomorrow, God willing.";
+ if(k==="إحنا مقفولين النهاردة")return "We're closed today";
+ if(m=/^يوميًا من (\S+) إلى (\S+)$/.exec(k))return "Daily, "+ft(m[1])+" to "+ft(m[2]);
+ if(m=/^من (\S+) إلى (\S+) \(مقفول: (.*)\)$/.exec(k))return ft(m[1])+" to "+ft(m[2])+" (closed: "+m[3].split("، ").map(function(d){return lk(d)||d}).join(", ")+")";
+ if(k.indexOf(" · ")>0&&DAYS.test(k))return k.split(" · ").map(function(p){var a=/^(\S+) (.+)$/.exec(p);if(!a)return p;var r=/^(\d\d:\d\d)-(\d\d:\d\d)$/.exec(a[2]);return (lk(a[1])||a[1])+" "+(r?ft(r[1])+"-"+ft(r[2]):(lk(a[2])||a[2]))}).join(" · ");
+ if(/^[٠-٩0-9\s:+\-–]+$/.test(k)&&/[٠-٩]/.test(k))return dg(k);
+ return null}
+function dec(s){try{return decodeURIComponent(s)}catch(e){return s}}
+function doNode(n){var r=orig.get(n),c=n.nodeValue;
+ if(LANG!=="en"){if(r&&c===r.en&&r.ar!==c)n.nodeValue=r.ar;return}
+ if(r&&c===r.en){var t2=tr(r.ar);if(t2!=null){var e2=/^\s*/.exec(r.ar)[0]+t2+/\s*$/.exec(r.ar)[0];if(e2!==c){n.nodeValue=e2;r.en=e2}}return}
+ if(!/\S/.test(c))return;var t=tr(c);if(t==null||t===norm(c))return;
+ var en=/^\s*/.exec(c)[0]+t+/\s*$/.exec(c)[0];orig.set(n,{ar:c,en:en});n.nodeValue=en}
+function enAttr(a,v){if(a==="href"||a==="data-href"){var m=/^(.*\?text=)(.*)$/.exec(v);if(!m)return null;var t=tr(dec(m[2]));return t?m[1]+encodeURIComponent(t):null}return tr(v)}
+function doEl(el){["aria-label","placeholder","title","alt","href","data-href"].forEach(function(a){
+ var v=el.getAttribute(a);if(v==null)return;if((a==="href"||a==="data-href")&&v.indexOf("wa.me/")<0)return;
+ var map=aorig.get(el)||{},r=map[a];
+ if(LANG!=="en"){if(r&&v===r.en&&r.ar!==v)el.setAttribute(a,r.ar);return}
+ if(r&&v===r.en){var e2=enAttr(a,r.ar);if(e2&&e2!==v){el.setAttribute(a,e2);r.en=e2}return}
+ var en=enAttr(a,v);if(en&&en!==v){map[a]={ar:v,en:en};aorig.set(el,map);el.setAttribute(a,en)}})}
+function apply(){
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,L=[];
+ while(n=w.nextNode()){var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE"||p==="NOSCRIPT")continue;L.push(n)}
+ L.forEach(doNode);
+ [].forEach.call(document.querySelectorAll('[aria-label],[placeholder],[title],[alt],a[href*="wa.me"],[data-href]'),doEl);
+ var tt=document.title;if(LANG==="en"){var x=tr(tt);if(x&&!document.__ot){document.__ot=tt;document.title=x}}else if(document.__ot){document.title=document.__ot;document.__ot=null}
+}
+function csv(t){var r=[],row=[],f="",q=false,i,c;for(i=0;i<t.length;i++){c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(f);r.push(row);row=[];f=""}else f+=c}if(f!==""||row.length){row.push(f);r.push(row)}return r}
+function tab(g){return fetch("https://docs.google.com/spreadsheets/d/"+SID+"/export?format=csv&gid="+g+"&t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(csv).catch(function(){return []})}
+function cols(rows,N,pairs){var H=(rows[0]||[]).map(norm);pairs.forEach(function(p){var a=H.indexOf(p[0]),e=H.indexOf(p[1]);if(a<0||e<0)return;rows.slice(1).forEach(function(r){var A=norm(r[a]),E=norm(r[e]);if(A&&E)N[A]=E})})}
+function sheets(){var now=Date.now();if(now-last<15000)return;last=now;
+ Promise.all([TABS.tr,TABS.menu,TABS.offers,TABS.hol,TABS.info].map(tab)).then(function(R){
+  var N={};
+  R[0].slice(1).forEach(function(r){var a=norm(r[0]),e=norm(r[1]);if(a&&e)N[a]=e});
+  cols(R[1],N,[["الصنف","الصنف (English)"],["الوصف","الوصف (English)"],["التصنيف","التصنيف (English)"],["الشارة","الشارة (English)"]]);
+  cols(R[2],N,[["العنوان","العنوان (English)"],["النص","النص (English)"]]);
+  cols(R[3],N,[["السبب","السبب (English)"]]);
+  var H=(R[4][0]||[]).map(norm),ie=H.indexOf("English"),iv=H.indexOf("القيمة");
+  if(ie>=0&&iv>=0)R[4].slice(1).forEach(function(r){var A=norm(r[iv]),E=norm(r[ie]);if(A&&E)N[A]=E});
+  var M={};for(var k in EMB)M[k]=EMB[k];for(var k2 in N)M[k2]=N[k2];D=M;apply()})}
+function sched(){if(LANG!=="en"||mt)return;mt=setTimeout(function(){mt=0;apply()},60)}
+var btn;
+function setLang(l,save){LANG=l;if(save)try{localStorage.setItem("nj_lang",l)}catch(e){}
+ root.lang=l;root.dir=l==="en"?"ltr":"rtl";
+ if(btn){btn.textContent=l==="en"?"عربي":"EN";btn.setAttribute("aria-label",l==="en"?"التبديل إلى العربية":"Switch to English");btn.lang=l==="en"?"ar":"en"}
+ if(l==="en")sheets();
+ apply();try{window.dispatchEvent(new Event("resize"))}catch(e){}}
+function init(){
+ btn=document.getElementById("langbtn");
+ if(btn)btn.addEventListener("click",function(){setLang(LANG==="en"?"ar":"en",true)});
+ var f=document.getElementById("bform");
+ if(f)f.addEventListener("submit",function(e){if(LANG!=="en")return;e.preventDefault();e.stopImmediatePropagation();
+  function tx(s){return s.options&&s.selectedIndex>=0?norm(s.options[s.selectedIndex].text):s.value}
+  var m="Hello, I'd like to book a table at Al Nujoom Restaurant.\nName: "+f.n.value+"\nDate: "+f.d.value+"\nTime: "+tx(f.t)+"\nGuests: "+tx(f.g)+(f.o.value?"\nNotes: "+f.o.value:"");
+  window.open("https://wa.me/966500000000?text="+encodeURIComponent(m),"_blank","noopener")},true);
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","placeholder","title","alt","href","data-href"]});
+ setInterval(function(){if(LANG==="en"&&!document.hidden)sheets()},60000);
+ setLang(LANG,false)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
 </script>
 </body>
 </html>
