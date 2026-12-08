@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="data:,">
+    <title>لوحة تحكم مطعم النجوم — تجريبي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;display=block" rel="stylesheet">
+    <style>
+      :root {
+        --navy: #0a1830;
+        --navy-2: #101f3d;
+        --navy-3: #16294e;
+        --gold: #c9a24b;
+        --gold-soft: #e3c878;
+        --ink: #f4f1e8;
+        --muted: #a9b4cc;
+        --line: rgba(201, 162, 75, 0.28);
+        --card: #101f3d;
+        --ok: #3fae6a;
+        --new: #4a90d9;
+        --bad: #d95f5f;
+        --radius: 16px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+        background: var(--navy);
+        color: var(--ink);
+        font-size: 18px;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, input { font-family: inherit; font-size: 1rem; min-height: 48px; }
+      button { cursor: pointer; }
+
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 40px; }
+
+      /* ---------- شارة التجريبي ---------- */
+      .demo-badge {
+        display: inline-block;
+        background: var(--gold);
+        color: #1a1405;
+        font-weight: 800;
+        font-size: 0.85rem;
+        padding: 4px 14px;
+        border-radius: 999px;
+      }
+
+      /* ---------- شاشة الدخول ---------- */
+      #loginView {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        background:
+          radial-gradient(120% 60% at 50% 0%, rgba(201,162,75,0.14), transparent 60%),
+          var(--navy);
+      }
+      .login-card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--navy-2);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 30px 24px 26px;
+        text-align: center;
+        box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+      }
+      .login-card .star { font-size: 2.4rem; color: var(--gold); line-height: 1; }
+      .login-card h1 { font-size: 1.7rem; font-weight: 900; margin: 10px 0 2px; }
+      .login-card .sub { color: var(--muted); font-size: 1rem; margin: 0 0 20px; }
+      .login-card label { display: block; text-align: right; font-weight: 700; margin-bottom: 6px; }
+      .login-card input[type="password"] {
+        width: 100%;
+        background: var(--navy);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        color: var(--ink);
+        padding: 10px 14px;
+        text-align: center;
+        letter-spacing: 2px;
+        font-size: 1.15rem;
+      }
+      .login-card input[type="password"]:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+      .btn-gold {
+        width: 100%;
+        margin-top: 16px;
+        background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+        color: #1a1405;
+        border: none;
+        border-radius: 12px;
+        font-weight: 900;
+        font-size: 1.1rem;
+        padding: 6px 14px;
+      }
+      .login-error {
+        display: none;
+        margin-top: 12px;
+        background: rgba(217,95,95,0.15);
+        border: 1px solid var(--bad);
+        color: #ffb3b3;
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-weight: 700;
+      }
+      .demo-note {
+        margin-top: 20px;
+        background: rgba(201,162,75,0.10);
+        border: 1px dashed var(--gold);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 0.98rem;
+        text-align: right;
+      }
+      .demo-note strong { color: var(--gold-soft); }
+      .demo-note code {
+        background: var(--navy);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1px 8px;
+        font-size: 1.05rem;
+        letter-spacing: 1px;
+        direction: ltr;
+        display: inline-block;
+      }
+
+      /* ---------- اللوحة ---------- */
+      #dashView { display: none; }
+      .dash-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 6px;
+      }
+      .dash-head h1 { font-size: 1.55rem; font-weight: 900; margin: 8px 0 0; }
+      .dash-head .sub { color: var(--muted); margin: 2px 0 0; font-size: 0.98rem; }
+      .btn-ghost {
+        background: transparent;
+        color: var(--gold-soft);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 4px 16px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .btn-menu {
+        display: inline-flex;
+        align-items: center;
+        background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+        color: #1a1405;
+        border: none;
+        border-radius: 10px;
+        padding: 4px 20px;
+        font-weight: 900;
+        font-size: 1.05rem;
+        text-decoration: none;
+        white-space: nowrap;
+        min-height: 48px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+      .stat {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px 14px 12px;
+        text-align: center;
+      }
+      .stat .num { font-size: 2.1rem; font-weight: 900; line-height: 1.15; }
+      .stat .lbl { color: var(--muted); font-weight: 700; font-size: 0.98rem; }
+      .stat.today .num { color: var(--gold-soft); }
+      .stat.new .num { color: #7db4ec; }
+      .stat.ok .num { color: #6fce93; }
+      .stat.bad .num { color: #f09191; }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+        align-items: end;
+      }
+      .field { flex: 1 1 150px; }
+      .field label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; color: var(--muted); }
+      .field select, .field input[type="date"] {
+        width: 100%;
+        background: var(--navy-2);
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 6px 12px;
+      }
+      .btn-refresh {
+        background: var(--gold);
+        color: #1a1405;
+        border: none;
+        border-radius: 10px;
+        font-weight: 900;
+        padding: 6px 22px;
+        flex: 0 0 auto;
+      }
+      .btn-refresh:disabled { opacity: 0.55; }
+
+      /* ---------- أزرار فلترة الحالة ---------- */
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        background: var(--navy-2);
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 20px;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+      .chip .cnt { opacity: 0.75; font-size: 0.88em; font-weight: 700; }
+      .chip.active { background: var(--gold); color: #1a1405; border-color: var(--gold); }
+      .chip { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+      .ver { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+      .results-line { margin-top: 12px; font-weight: 800; color: var(--gold-soft); min-height: 1.5em; }
+
+      .status-line { margin-top: 12px; color: var(--muted); font-size: 0.95rem; min-height: 1.5em; }
+      .status-line .err { color: #f09191; font-weight: 700; }
+
+      .local-note {
+        margin-top: 6px;
+        background: rgba(201,162,75,0.10);
+        border: 1px dashed var(--gold);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 0.97rem;
+      }
+      .local-note strong { color: var(--gold-soft); }
+
+      /* ---------- كروت الحجوزات ---------- */
+      .cards { display: grid; gap: 12px; margin-top: 16px; }
+      @media (min-width: 700px) { .cards { grid-template-columns: 1fr 1fr; } }
+      .booking {
+        background: var(--card);
+        border: 1px solid rgba(169,180,204,0.18);
+        border-radius: var(--radius);
+        padding: 16px;
+      }
+      .booking .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .booking .name { font-size: 1.25rem; font-weight: 900; }
+      .booking .phone { color: var(--muted); direction: ltr; text-align: left; font-weight: 700; letter-spacing: 0.5px; }
+      .pill {
+        font-size: 0.85rem;
+        font-weight: 800;
+        padding: 3px 12px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .pill.new { background: rgba(74,144,217,0.18); color: #7db4ec; border: 1px solid var(--new); }
+      .pill.ok { background: rgba(63,174,106,0.16); color: #6fce93; border: 1px solid var(--ok); }
+      .pill.bad { background: rgba(217,95,95,0.15); color: #f09191; border: 1px solid var(--bad); }
+      .booking .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        margin-top: 8px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .booking .meta span b { color: var(--muted); font-weight: 700; }
+      .booking .notes { margin-top: 6px; color: var(--muted); }
+      .booking .notes:empty { display: none; }
+      .booking .change {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .booking .change label { font-weight: 700; color: var(--muted); font-size: 0.95rem; }
+      .booking .change select {
+        flex: 1;
+        background: var(--navy);
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 4px 10px;
+      }
+      .booking.changed { border-color: var(--gold); }
+      .changed-tag { display: none; color: var(--gold-soft); font-weight: 800; font-size: 0.88rem; }
+      .booking.changed .changed-tag { display: inline; }
+
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 34px 16px;
+        border: 1px dashed var(--line);
+        border-radius: var(--radius);
+        margin-top: 16px;
+        font-weight: 700;
+      }
+      .foot {
+        margin-top: 28px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+    </style>
+</head>
+<body>
+
+    <script>
+      // رقم إصدار الصفحة. لو الموبايل فاتح نسخة قديمة محفوظة من الصفحة، الكود ده
+      // بيجيب أحدث نسخة منشورة من نفس العنوان (من غير كاش)، ولو رقم إصدارها مختلف
+      // بيحدّث الصفحة مرة واحدة بس عشان توصل آخر نسخة.
+      var PAGE_VERSION = "4";
+      (function () {
+        try {
+          if (!window.fetch || !window.location || !window.location.href) return;
+          var base = window.location.href.split("#")[0].split("?")[0];
+          fetch(base + "?pv=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r && r.ok ? r.text() : ""; })
+            .then(function (t) {
+              var m = t ? t.match(/PAGE_VERSION\s*=\s*"(\d+)"/) : null;
+              if (!m || m[1] === PAGE_VERSION) return;
+              if (window.location.href.indexOf("v=" + m[1]) !== -1) return; // حدّثنا قبل كده — منعا لتكرار التحديث
+              var sep = window.location.href.indexOf("?") === -1 ? "?" : "&";
+              window.location.replace(window.location.href.split("#")[0] + sep + "v=" + m[1]);
+            })
+            .catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
+  
+  
+
+    <!-- ============ شاشة الدخول ============ -->
+    <section id="loginView">
+      <form class="login-card" id="loginForm" autocomplete="off">
+        <div class="star" aria-hidden="true">★</div>
+        <h1>مطعم النجوم</h1>
+        <p class="sub">لوحة تحكم الحجوزات</p>
+        <span class="demo-badge">نسخة تجريبية — للعرض فقط</span>
+        <div style="height:18px"></div>
+        <label for="pw">كلمة المرور</label>
+        <input type="password" id="pw" inputmode="text" placeholder="اكتبي كلمة المرور">
+        <button type="submit" class="btn-gold">دخول اللوحة</button>
+        <div class="login-error" id="loginError">كلمة المرور غلط — جرّبي تاني.</div>
+        <div class="demo-note">
+          <strong>تنبيه مهم:</strong> دي نسخة تجريبية للعرض.
+          كلمة المرور التجريبية هي <code>nova123</code> وهي مكتوبة هنا عمدًا للتجربة —
+          <strong>دي مش حماية حقيقية</strong>، وأي حد يقدر يدخل بيها.
+          النسخة الحقيقية للعميل بتتعمل بدخول آمن بحساب خاص.
+        </div>
+        <p class="ver">إصدار 4</p>
+      </form>
+    </section>
+
+    <!-- ============ اللوحة ============ -->
+    <section id="dashView">
+      <div class="wrap">
+        <div class="dash-head">
+          <div>
+            <span class="demo-badge">نسخة تجريبية — بيانات وهمية للعرض</span>
+            <h1>حجوزات مطعم النجوم</h1>
+            <p class="sub">البيانات بتتقرأ مباشرة من شيت جوجل التجريبي</p>
+          </div>
+          <div class="head-actions">
+            <a class="btn-menu" href="../mhrr-mnyw-mt-m-lnjwm/" target="_blank" rel="noopener">تعديل المنيو</a>
+            <button class="btn-ghost" id="logoutBtn" type="button">خروج</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat today"><div class="num" id="stToday">–</div><div class="lbl">حجوزات اليوم</div></div>
+          <div class="stat new"><div class="num" id="stNew">–</div><div class="lbl">جديد</div></div>
+          <div class="stat ok"><div class="num" id="stOk">–</div><div class="lbl">مؤكد</div></div>
+          <div class="stat bad"><div class="num" id="stBad">–</div><div class="lbl">ملغي</div></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="field" style="flex:1 1 100%">
+            <label>فلترة حسب الحالة — دوسي على الحالة اللي عايزاها</label>
+            <div class="chips" id="statusChips">
+              <button type="button" class="chip active" data-status="">الكل <span class="cnt" id="cntAll"></span></button>
+              <button type="button" class="chip" data-status="جديد">جديد <span class="cnt" id="cntNew"></span></button>
+              <button type="button" class="chip" data-status="مؤكد">مؤكد <span class="cnt" id="cntOk"></span></button>
+              <button type="button" class="chip" data-status="ملغي">ملغي <span class="cnt" id="cntBad"></span></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fDate">فلترة حسب التاريخ</label>
+            <input type="date" id="fDate">
+          </div>
+          <button class="btn-refresh" id="refreshBtn" type="button">↻ تحديث من الشيت</button>
+        </div>
+
+        <p class="results-line" id="resultsLine"></p>
+
+        <p class="status-line" id="statusLine">جارٍ قراءة الشيت…</p>
+
+        <div class="local-note">
+          <strong>ملحوظة:</strong> تغيير حالة أي حجز من هنا بيشتغل <strong>محليًا في العرض التجريبي بس</strong> ومش بيتحفظ —
+          التغيير الحقيقي بيتم من الشيت نفسه، وأي تحديث من الشيت هيرجّع الحالات الأصلية.
+        </div>
+
+        <div class="cards" id="cards"></div>
+        <div class="empty" id="emptyMsg" style="display:none">لا توجد حجوزات مطابقة للفلترة الحالية.</div>
+
+        <p class="foot">لوحة تحكم تجريبية — مطعم النجوم (عينة) · كل الأسماء والأرقام وهمية للعرض فقط · إصدار 4</p>
+      </div>
+    </section>
+
+    <script>
+      var SHEET_CSV = "https://docs.google.com/spreadsheets/d/1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY/export?format=csv&gid=0";
+      var DEMO_PASSWORD = "nova123";
+
+      // نسخة احتياطية من بيانات الشيت التجريبي — تُستخدم فقط لو تعذّر الاتصال بالشيت
+      var FALLBACK_ROWS = [
+        { name: "أحمد تجريبي", phone: "1000000001", date: "2026-12-08", time: "19:00", guests: "4", status: "جديد", notes: "طاولة قرب الشباك" },
+        { name: "منى تجريبي", phone: "1000000002", date: "2026-12-08", time: "20:30", guests: "2", status: "مؤكد", notes: "عيد ميلاد" },
+        { name: "كريم تجريبي", phone: "1000000003", date: "2026-12-09", time: "13:00", guests: "6", status: "جديد", notes: "عائلة" },
+        { name: "سارة تجريبي", phone: "1000000004", date: "2026-12-09", time: "18:00", guests: "3", status: "مؤكد", notes: "" },
+        { name: "محمد تجريبي", phone: "1000000005", date: "2026-12-09", time: "21:00", guests: "5", status: "جديد", notes: "" },
+        { name: "ليلى تجريبي", phone: "1000000006", date: "2026-12-10", time: "12:30", guests: "2", status: "ملغي", notes: "ألغى بالتليفون" },
+        { name: "عمر تجريبي", phone: "1000000007", date: "2026-12-10", time: "19:30", guests: "4", status: "مؤكد", notes: "كرسي أطفال" },
+        { name: "هدى تجريبي", phone: "1000000008", date: "2026-12-10", time: "20:00", guests: "2", status: "جديد", notes: "" }
+      ];
+
+      var bookings = [];
+      var localStatus = {}; // تغييرات محلية فقط: index -> status
+      var statusFilter = ""; // فلتر الحالة الحالي (من أزرار الفلترة)
+
+      // توحيد نص الحالة: بيشيل أي مسافات أو علامات مخفية وبيوحّد صور الحروف،
+      // عشان المقارنة تنجح مهما كانت طريقة كتابة الحالة في الشيت
+      function normalizeStatus(s) {
+        s = String(s == null ? "" : s)
+          .replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g, "") // علامات مخفية واتجاه نص
+          .replace(/[\u064B-\u065F\u0670]/g, "") // تشكيل
+          .replace(/ـ/g, "") // تطويل (كشيدة)
+          .replace(/ى/g, "ي")
+          .replace(/ة/g, "ه")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (s === "جديد") return "جديد";
+        if (s === "مؤكد" || s === "موكد") return "مؤكد";
+        if (s === "ملغي") return "ملغي";
+        return s;
+      }
+
+      function todayStr() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+
+      function parseCSV(text) {
+        var rows = [], row = [], field = "", inQuotes = false;
+        text = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        for (var i = 0; i < text.length; i++) {
+          var c = text[i];
+          if (inQuotes) {
+            if (c === '"') {
+              if (text[i + 1] === '"') { field += '"'; i++; }
+              else inQuotes = false;
+            } else field += c;
+          } else if (c === '"') {
+            inQuotes = true;
+          } else if (c === ",") {
+            row.push(field); field = "";
+          } else if (c === "\n") {
+            row.push(field); field = "";
+            rows.push(row); row = [];
+          } else field += c;
+        }
+        if (field !== "" || row.length) { row.push(field); rows.push(row); }
+        return rows;
+      }
+
+      function rowsToBookings(rows) {
+        var out = [];
+        for (var i = 1; i < rows.length; i++) {
+          var r = rows[i];
+          if (!r || r.length < 6 || !String(r[0]).trim()) continue;
+          out.push({
+            name: String(r[0]).trim(),
+            phone: String(r[1] || "").trim(),
+            date: String(r[2] || "").trim(),
+            time: String(r[3] || "").trim(),
+            guests: String(r[4] || "").trim(),
+            status: normalizeStatus(r[5]),
+            notes: String(r[6] || "").trim()
+          });
+        }
+        return out;
+      }
+
+      function statusClass(s) {
+        s = normalizeStatus(s);
+        if (s === "مؤكد") return "ok";
+        if (s === "ملغي") return "bad";
+        return "new";
+      }
+
+      function effectiveStatus(b, idx) {
+        return normalizeStatus(localStatus.hasOwnProperty(idx) ? localStatus[idx] : b.status);
+      }
+
+      function render() {
+        var fStatus = normalizeStatus(statusFilter);
+        var fDate = document.getElementById("fDate").value;
+        var today = todayStr();
+        var counts = { today: 0, "جديد": 0, "مؤكد": 0, "ملغي": 0 };
+        bookings.forEach(function (b, idx) {
+          var s = effectiveStatus(b, idx);
+          if (b.date === today) counts.today++;
+          if (counts.hasOwnProperty(s)) counts[s]++;
+        });
+        document.getElementById("stToday").textContent = counts.today;
+        document.getElementById("stNew").textContent = counts["جديد"];
+        document.getElementById("stOk").textContent = counts["مؤكد"];
+        document.getElementById("stBad").textContent = counts["ملغي"];
+        document.getElementById("cntAll").textContent = "(" + bookings.length + ")";
+        document.getElementById("cntNew").textContent = "(" + counts["جديد"] + ")";
+        document.getElementById("cntOk").textContent = "(" + counts["مؤكد"] + ")";
+        document.getElementById("cntBad").textContent = "(" + counts["ملغي"] + ")";
+        var chips = document.querySelectorAll("#statusChips .chip");
+        chips.forEach(function (chip) {
+          chip.classList.toggle("active", normalizeStatus(chip.getAttribute("data-status")) === fStatus);
+        });
+
+        var cards = document.getElementById("cards");
+        cards.innerHTML = "";
+        var shown = 0;
+        bookings.forEach(function (b, idx) {
+          var s = effectiveStatus(b, idx);
+          if (fStatus && s !== fStatus) return;
+          if (fDate && b.date !== fDate) return;
+          shown++;
+          var changed = localStatus.hasOwnProperty(idx);
+          var card = document.createElement("article");
+          card.className = "booking" + (changed ? " changed" : "");
+          card.innerHTML =
+            '<div class="top"><div><div class="name"></div><div class="phone"></div></div>' +
+            '<span class="pill ' + statusClass(s) + '"></span></div>' +
+            '<div class="meta">' +
+            '<span><b>التاريخ:</b> <span class="d"></span></span>' +
+            '<span><b>الوقت:</b> <span class="t"></span></span>' +
+            '<span><b>عدد الأفراد:</b> <span class="g"></span></span>' +
+            '</div>' +
+            '<p class="notes"></p>' +
+            '<div class="change"><label>تغيير الحالة:</label>' +
+            '<select aria-label="تغيير حالة الحجز">' +
+            '<option value="جديد">جديد</option><option value="مؤكد">مؤكد</option><option value="ملغي">ملغي</option>' +
+            '</select><span class="changed-tag">اتغيّرت محليًا بس</span></div>';
+          card.querySelector(".name").textContent = b.name;
+          card.querySelector(".phone").textContent = b.phone;
+          card.querySelector(".pill").textContent = s;
+          card.querySelector(".d").textContent = b.date;
+          card.querySelector(".t").textContent = b.time;
+          card.querySelector(".g").textContent = b.guests;
+          card.querySelector(".notes").textContent = b.notes ? "ملاحظات: " + b.notes : "";
+          var sel = card.querySelector("select");
+          sel.value = s;
+          sel.addEventListener("change", function () {
+            if (sel.value === b.status) delete localStatus[idx];
+            else localStatus[idx] = sel.value;
+            render();
+          });
+          cards.appendChild(card);
+        });
+        document.getElementById("emptyMsg").style.display = shown ? "none" : "block";
+        var rl = document.getElementById("resultsLine");
+        if (!bookings.length) rl.textContent = "";
+        else if (fStatus) rl.textContent = "معروض دلوقتي " + shown + " حجز بحالة «" + fStatus + "» من أصل " + bookings.length;
+        else rl.textContent = "معروض دلوقتي كل الحجوزات (" + shown + ")";
+      }
+
+      function setStatus(msg, isError) {
+        var el = document.getElementById("statusLine");
+        el.innerHTML = "";
+        var span = document.createElement("span");
+        if (isError) span.className = "err";
+        span.textContent = msg;
+        el.appendChild(span);
+      }
+
+      function loadSheet(isRefresh) {
+        var btn = document.getElementById("refreshBtn");
+        btn.disabled = true;
+        setStatus("جارٍ قراءة الشيت…");
+        fetch(SHEET_CSV, { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.text();
+          })
+          .then(function (text) {
+            bookings = rowsToBookings(parseCSV(text));
+            localStatus = {};
+            render();
+            var now = new Date();
+            var hh = String(now.getHours()).padStart(2, "0");
+            var mm = String(now.getMinutes()).padStart(2, "0");
+            setStatus("تمت قراءة الشيت بنجاح — " + bookings.length + " حجز · آخر تحديث " + hh + ":" + mm);
+          })
+          .catch(function () {
+            bookings = FALLBACK_ROWS.slice();
+            localStatus = {};
+            render();
+            setStatus("تعذّر الاتصال بشيت جوجل دلوقتي — معروضة نسخة محفوظة من نفس البيانات التجريبية. دوسي «تحديث من الشيت» للمحاولة تاني.", true);
+          })
+          .finally(function () { btn.disabled = false; });
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var pw = document.getElementById("pw").value.trim();
+        if (pw === DEMO_PASSWORD) {
+          document.getElementById("loginView").style.display = "none";
+          document.getElementById("dashView").style.display = "block";
+          loadSheet(false);
+        } else {
+          document.getElementById("loginError").style.display = "block";
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", function () {
+        document.getElementById("dashView").style.display = "none";
+        document.getElementById("loginView").style.display = "flex";
+        document.getElementById("pw").value = "";
+        document.getElementById("loginError").style.display = "none";
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", function () { loadSheet(true); });
+      // فلترة الحالة: مستمع دوسة واحد على حاوية الأزرار نفسها (تفويض) — بيشتغل على
+      // الموبايل والديسكتوب من غير معالجات لمس منفصلة ممكن تلغي الدوسة أو تكررها.
+      // الدوسة ممكن تقع على الرقم اللي جوه الزر، فبنطلع لأقرب زر فوقها.
+      document.getElementById("statusChips").addEventListener("click", function (e) {
+        var chip = e.target;
+        while (chip && !(chip.classList && chip.classList.contains("chip"))) chip = chip.parentNode;
+        if (!chip) return;
+        statusFilter = chip.getAttribute("data-status") || "";
+        render();
+      });
+      document.getElementById("fDate").addEventListener("change", render);
+      document.getElementById("fDate").addEventListener("input", render);
+    </script>
+  
+
+
+</body>
+</html>
