@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b1730">
-<title>مطعم النجوم | المستوى الثاني | نسخة تجريبية</title>
+<title>مطعم النجوم | المستوى الثاني</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -280,7 +280,6 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.09),0 0 .35em .06em rgb(0 0 0/.55);-
 <symbol id="s-bike" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="58" r="14"/><circle cx="94" cy="58" r="14"/><path d="M24 58l22-26h28l20 26M46 32l14 26h34M74 32l-6-12h12"/></g><rect x="6" y="18" width="40" height="26" rx="5" fill="currentColor"/><circle cx="64" cy="14" r="8" fill="currentColor"/></symbol>
 </defs></svg>
 <div class="loader" aria-hidden="true"><svg style="color:#e8b84b"><use href="#s-star"/></svg><span>جاري تجهيز المطبخ...</span></div>
-<div class="demo">نسخة تجريبية، المنيو والأسعار والآراء والرقم أمثلة فقط</div>
 
 <header class="hero" id="home">
 <div class="hero-bg" role="img" aria-label="طبق لحم على صينية نحاسية"></div>
@@ -798,6 +797,14 @@ function load(){fetch("https://docs.google.com/spreadsheets/d/"+SID+"/export?for
 load();setInterval(function(){if(!document.hidden)load()},30000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
 })();
+</script>
+<script>
+/* touches: icon spring on nav tap, gentle WhatsApp wiggle. Motion only if allowed. */
+(function(){function go(){if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.lgd-link');if(!l)return;var ic=l.querySelector('.lgd-icon');if(ic)gsap.fromTo(ic,{scale:.65,rotation:-16},{scale:1,rotation:0,duration:.8,ease:'elastic.out(1,.4)',overwrite:true});
+setTimeout(function(){var b=document.querySelector('.lgd-bubble-icon');if(b)gsap.fromTo(b,{scale:.6,rotation:12},{scale:1,rotation:0,duration:.8,ease:'elastic.out(1,.4)'});},60);});
+var w=document.querySelector('.wfab');if(w){var t=gsap.timeline({repeat:-1,repeatDelay:6,delay:4});t.to(w,{rotation:-12,duration:.1}).to(w,{rotation:12,duration:.1}).to(w,{rotation:-8,duration:.1}).to(w,{rotation:0,duration:.35,ease:'elastic.out(1,.4)'});}}
+if(document.readyState==='complete')go();else addEventListener('load',go);})();
 </script>
 </body>
 </html>
