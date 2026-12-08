@@ -696,5 +696,47 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+<script>
+/* لوحة التحكم: العروض والمواعيد والمعلومات من الشيت (تجريبي) */
+(function(){
+var SID="1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY",G={offers:1664447518,hours:1606194356,hol:1302554333,info:435423852};
+var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],WA="966500000000",D={};
+function s(v){return String(v==null?"":v).replace(/\s+/g," ").trim()}
+function yes(v){v=s(v);return v==="نعم"||v==="yes"||v==="1"}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function csv(t){var r=[],row=[],c="",q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;row.push(c);r.push(row);row=[];c=""}else c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
+function objs(t){var r=csv(t),H=(r[0]||[]).map(s),o=[];for(var i=1;i<r.length;i++){var x={},any=false;for(var j=0;j<H.length;j++){x[H[j]]=s(r[i][j]);if(x[H[j]])any=true}if(any)o.push(x)}return o}
+function get(k){return fetch("https://docs.google.com/spreadsheets/d/"+SID+"/export?format=csv&gid="+G[k]+"&t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){D[k]=objs(t)})}
+function info(){var m={};(D.info||[]).forEach(function(r){m[r["الحقل"]]=r["القيمة"]});return m}
+function rewriteWA(a){var n=s(info()["واتساب"]).replace(/\D/g,"");if(n.length>=8)WA=n}
+document.addEventListener("click",function(e){var a=e.target;while(a&&a.tagName!=="A")a=a.parentNode;if(a&&a.href&&a.href.indexOf("wa.me/966500000000")>0&&WA!=="966500000000")a.href=a.href.replace("wa.me/966500000000","wa.me/"+WA)},true);
+var _o=window.open;window.open=function(u){if(typeof u==="string"&&WA!=="966500000000")u=u.replace("wa.me/966500000000","wa.me/"+WA);return _o.apply(window,arguments.length>1?[u].concat([].slice.call(arguments,1)):[u])};
+function bar(id,txt,css){var old=document.getElementById(id);if(old)old.parentNode.removeChild(old);if(!txt)return;var d=document.createElement("div");d.id=id;d.setAttribute("role","status");d.style.cssText=css;d.textContent=txt;var demo=document.querySelector(".demo");if(demo&&demo.parentNode)demo.parentNode.insertBefore(d,demo.nextSibling);return d}
+function render(){
+ var inf=info(),t=today(),dn=DAYS[new Date().getDay()];rewriteWA();
+ var off=null;(D.offers||[]).forEach(function(o){if(!off&&yes(o["مفعّل"])&&(!o["ينتهي"]||o["ينتهي"]>=t))off=o});
+ var txt="";if(off){txt="🎁 "+off["العنوان"]+(off["النص"]?" — "+off["النص"]:"");if(off["كود الخصم"])txt+=" · كود: "+off["كود الخصم"]}
+ bar("offerBanner",txt,"background:#e8b84b;color:#1b2438;text-align:center;font-weight:800;padding:10px 14px;font-size:15px;line-height:1.6");
+ var why="";if(yes(inf["مغلق النهاردة"]))why=inf["رسالة الإغلاق"]||"إحنا مقفولين النهاردة";
+ (D.hours||[]).forEach(function(h){if(!why&&h["اليوم"]===dn&&yes(h["مغلق"]))why="إحنا مقفولين النهاردة ("+dn+")، وهنفتح بكرة بإذن الله"});
+ (D.hol||[]).forEach(function(h){if(!why&&h["التاريخ"]===t)why="إجازة النهاردة: "+(h["السبب"]||"")});
+ bar("closedBanner",why?"⛔ "+why:"",ofsCss());
+ var cards=document.querySelectorAll(".icard");
+ [].forEach.call(cards,function(c){var h=c.querySelector("h3");if(!h)return;var k=s(h.textContent),p=c.querySelectorAll("p");
+  if(k==="العنوان"){if(inf["العنوان"]&&p[0])p[0].textContent=inf["العنوان"];if(p[1])p[1].textContent=inf["ملاحظة العنوان"]||""}
+  if(k==="ساعات العمل"&&(D.hours||[]).length&&p[0]){var op=D.hours.filter(function(h){return!yes(h["مغلق"])}),sig={};op.forEach(function(h){sig[h["من"]+"→"+h["إلى"]]=1});var ks=Object.keys(sig),cl=D.hours.length-op.length;
+   if(ks.length===1&&!cl)p[0].textContent="يوميًا من "+op[0]["من"]+" إلى "+op[0]["إلى"];
+   else if(ks.length===1)p[0].textContent="من "+op[0]["من"]+" إلى "+op[0]["إلى"]+" (مقفول: "+D.hours.filter(function(h){return yes(h["مغلق"])}).map(function(h){return h["اليوم"]}).join("، ")+")";
+   else p[0].textContent=D.hours.map(function(h){return h["اليوم"]+" "+(yes(h["مغلق"])?"مغلق":h["من"]+"-"+h["إلى"])}).join(" · ")}
+  if(k==="واتساب"&&inf["الهاتف"]&&p[0]){p[0].textContent=inf["الهاتف"]+" (رقم تجريبي)";p[0].style.direction="ltr";p[0].style.textAlign="right"}
+ });
+ [].forEach.call(document.querySelectorAll('a[href*="wa.me/966500000000"]'),function(a){if(WA!=="966500000000")a.href=a.href.replace("wa.me/966500000000","wa.me/"+WA)});
+ var dp=document.getElementById("depot");if(dp&&dp.getAttribute("data-href")&&WA!=="966500000000")dp.setAttribute("data-href",dp.getAttribute("data-href").replace("wa.me/966500000000","wa.me/"+WA));
+}
+function ofsCss(){return "background:#7a1f2b;color:#fff;text-align:center;font-weight:800;padding:10px 14px;font-size:15px;line-height:1.6"}
+function load(){Promise.all(["offers","hours","hol","info"].map(function(k){return get(k).catch(function(){})})).then(function(){try{render()}catch(e){}})}
+load();setInterval(function(){if(!document.hidden)load()},30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
+})();
+</script>
 </body>
 </html>
