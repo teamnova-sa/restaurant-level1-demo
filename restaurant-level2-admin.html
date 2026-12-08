@@ -407,7 +407,7 @@
           <strong>دي مش حماية حقيقية</strong>، وأي حد يقدر يدخل بيها.
           النسخة الحقيقية للعميل بتتعمل بدخول آمن بحساب خاص.
         </div>
-        <p class="ver">إصدار 5</p>
+        <p class="ver">إصدار 6</p>
       </form>
     </section>
 
@@ -421,7 +421,7 @@
             <p class="sub">البيانات بتتقرأ مباشرة من شيت جوجل التجريبي</p>
           </div>
           <div class="head-actions">
-            <a class="btn-menu" href="https://docs.google.com/spreadsheets/d/1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY/edit?gid=641822985" target="_blank" rel="noopener">المنيو (في الشيت)</a>
+            <a class="btn-menu" href="https://docs.google.com/spreadsheets/d/1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY/edit#gid=641822985" target="_blank" rel="noopener">المنيو (في الشيت)</a>
             <button class="btn-ghost" id="logoutBtn" type="button">خروج</button>
           </div>
         </div>
@@ -546,7 +546,7 @@
         </div>
         <div class="toast" id="toast" role="status"></div>
 
-<p class="foot">لوحة تحكم تجريبية — مطعم النجوم (عينة) · كل الأسماء والأرقام وهمية للعرض فقط · إصدار 5</p>
+<p class="foot">لوحة تحكم تجريبية — مطعم النجوم (عينة) · كل الأسماء والأرقام وهمية للعرض فقط · إصدار 6</p>
       </div>
     </section>
 
@@ -802,7 +802,7 @@
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
   function url(gid) { return "https://docs.google.com/spreadsheets/d/" + SID + "/export?format=csv&gid=" + gid + "&t=" + Date.now(); }
-  function editUrl(gid) { return "https://docs.google.com/spreadsheets/d/" + SID + "/edit?gid=" + gid; }
+  function editUrl(gid) { return "https://docs.google.com/spreadsheets/d/" + SID + "/edit#gid=" + gid; }
   function num(v) { var n = parseFloat(String(v == null ? "" : v).replace(/[^\d.]/g, "")); return isFinite(n) ? n : 0; }
   function s(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim(); }
   function objs(text) {
@@ -1054,8 +1054,9 @@
 <script>
 (function(){
 var SID="1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY";
-function u(g){return "https://docs.google.com/spreadsheets/d/"+SID+"/edit?gid="+g}
-var B=document.createElement("div");B.id="verBadge";B.textContent="إصدار 5";document.body.appendChild(B);
+function u(g){return "https://docs.google.com/spreadsheets/d/"+SID+"/edit#gid="+g}
+var B=document.createElement("div");B.id="verBadge";B.textContent="إصدار 6";document.body.appendChild(B);
+var NM={"338729080": "الطلبات", "0": "الورقة1 (الحجوزات)", "641822985": "المنيو", "1664447518": "العروض", "1606194356": "المواعيد", "1302554333": "الإجازات", "435423852": "المعلومات", "986872514": "التقييمات"};
 var C={
 res:["افتحي الحجوزات في الشيت وعدّلي الاسم أو التاريخ أو عمود «الحالة» (جديد / مؤكد / ملغي).",[["تعديل الحجوزات في الشيت",0]]],
 orders:["غيّري عمود «الحالة» في شيت الطلبات: جديد / بيتحضّر / جاهز / اتسلّم، أو ضيفي طلب جديد.",[["تعديل الطلبات في الشيت",338729080]]],
@@ -1069,7 +1070,7 @@ info:["عدّلي الاسم والهاتف وواتساب والعنوان وا
 };
 Object.keys(C).forEach(function(k){var p=document.getElementById("pane-"+k);if(!p||p.querySelector(".editbar"))return;
 var b=document.createElement("div");b.className="editbar";var h=document.createElement("p");h.className="hint";h.textContent="✏️ "+C[k][0];b.appendChild(h);
-var r=document.createElement("div");r.className="tools-row";C[k][1].forEach(function(x){var a=document.createElement("a");a.className="btn-line";a.target="_blank";a.rel="noopener";a.href=u(x[1]);a.textContent=x[0]+" ↗";r.appendChild(a)});b.appendChild(r);p.insertBefore(b,p.firstChild)});
+var r=document.createElement("div");r.className="tools-row";C[k][1].forEach(function(x){var a=document.createElement("a");a.className="btn-line";a.target="_blank";a.rel="noopener";a.href=u(x[1]);a.textContent="افتحي تبويب: "+NM[x[1]]+" ↗";r.appendChild(a)});b.appendChild(r);var f=document.createElement("p");f.className="hint";f.style.cssText="margin:10px 0 0;font-weight:600;font-size:.85rem;opacity:.85";f.textContent="لو الشيت اتفتح على تبويب تاني: دوسي على اسم التبويب المكتوب على الزر في أسماء التبويبات اللي تحت الشيت.";b.appendChild(f);p.insertBefore(b,p.firstChild)});
 })();
 </script>
 </body>
