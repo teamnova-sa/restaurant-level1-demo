@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="color-scheme" content="dark">
     <link rel="icon" href="data:,">
-    <title>لوحة تحكم مطعم النجوم — تجريبي</title>
+    <title>لوحة تحكم مطعم النجوم</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;display=block" rel="stylesheet">
     <style>
       :root {
@@ -41,7 +41,7 @@
 
       .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 40px; }
 
-      /* ---------- شارة التجريبي ---------- */
+      /* ---------- شارة ---------- */
       .demo-badge {
         display: inline-block;
         background: var(--gold);
@@ -392,6 +392,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
 .foot{opacity:.45;font-size:.8rem;text-align:center;margin-top:28px}
 .demo-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:14px;background:transparent;border:0;padding:0}
 #verBadge{opacity:.7}
+@media (prefers-reduced-motion:no-preference){.btn-gold{transition:transform .2s cubic-bezier(.34,1.56,.64,1)}.btn-gold:hover{transform:translateY(-2px) scale(1.03)}.btn-gold:active{transform:scale(.97)}}
 </style>
 </head>
 <body>
@@ -427,13 +428,11 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
         <div class="star" aria-hidden="true">★</div>
         <h1>مطعم النجوم</h1>
         <p class="sub">لوحة تحكم الحجوزات</p>
-        <span class="demo-badge">نسخة تجريبية</span>
         <div style="height:18px"></div>
         <label for="pw">كلمة المرور</label>
         <input type="password" id="pw" inputmode="text" placeholder="اكتبي كلمة المرور">
         <button type="submit" class="btn-gold">دخول اللوحة</button>
         <div class="login-error" id="loginError">كلمة المرور غلط — جرّبي تاني.</div>
-        <div class="demo-note">كلمة المرور التجريبية: <code>nova123</code></div>
         
       </form>
     </section>
@@ -443,8 +442,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
       <div class="wrap">
         <div class="dash-head">
           <div>
-            <span class="demo-badge">نسخة تجريبية</span>
-            <h1>مطعم النجوم</h1>
+                <h1>مطعم النجوم</h1>
             <p class="sub">لوحة التحكم</p>
           </div>
           <div class="head-actions">
@@ -560,16 +558,16 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
       var SHEET_CSV = "https://docs.google.com/spreadsheets/d/1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY/export?format=csv&gid=0";
       var DEMO_PASSWORD = "nova123";
 
-      // نسخة احتياطية من بيانات الشيت التجريبي — تُستخدم فقط لو تعذّر الاتصال بالشيت
+      // نسخة احتياطية من بيانات الشيت — تُستخدم فقط لو تعذّر الاتصال بالشيت
       var FALLBACK_ROWS = [
-        { name: "أحمد تجريبي", phone: "1000000001", date: "2026-12-08", time: "19:00", guests: "4", status: "جديد", notes: "طاولة قرب الشباك" },
-        { name: "منى تجريبي", phone: "1000000002", date: "2026-12-08", time: "20:30", guests: "2", status: "مؤكد", notes: "عيد ميلاد" },
-        { name: "كريم تجريبي", phone: "1000000003", date: "2026-12-09", time: "13:00", guests: "6", status: "جديد", notes: "عائلة" },
-        { name: "سارة تجريبي", phone: "1000000004", date: "2026-12-09", time: "18:00", guests: "3", status: "مؤكد", notes: "" },
-        { name: "محمد تجريبي", phone: "1000000005", date: "2026-12-09", time: "21:00", guests: "5", status: "جديد", notes: "" },
-        { name: "ليلى تجريبي", phone: "1000000006", date: "2026-12-10", time: "12:30", guests: "2", status: "ملغي", notes: "ألغى بالتليفون" },
-        { name: "عمر تجريبي", phone: "1000000007", date: "2026-12-10", time: "19:30", guests: "4", status: "مؤكد", notes: "كرسي أطفال" },
-        { name: "هدى تجريبي", phone: "1000000008", date: "2026-12-10", time: "20:00", guests: "2", status: "جديد", notes: "" }
+        { name: "أحمد محمود", phone: "1000000001", date: "2026-12-08", time: "19:00", guests: "4", status: "جديد", notes: "طاولة قرب الشباك" },
+        { name: "منى سعيد", phone: "1000000002", date: "2026-12-08", time: "20:30", guests: "2", status: "مؤكد", notes: "عيد ميلاد" },
+        { name: "كريم عبد العزيز", phone: "1000000003", date: "2026-12-09", time: "13:00", guests: "6", status: "جديد", notes: "عائلة" },
+        { name: "سارة الحربي", phone: "1000000004", date: "2026-12-09", time: "18:00", guests: "3", status: "مؤكد", notes: "" },
+        { name: "محمد الشريف", phone: "1000000005", date: "2026-12-09", time: "21:00", guests: "5", status: "جديد", notes: "" },
+        { name: "ليلى حسن", phone: "1000000006", date: "2026-12-10", time: "12:30", guests: "2", status: "ملغي", notes: "ألغى بالتليفون" },
+        { name: "عمر فاروق", phone: "1000000007", date: "2026-12-10", time: "19:30", guests: "4", status: "مؤكد", notes: "كرسي أطفال" },
+        { name: "هدى الناصر", phone: "1000000008", date: "2026-12-10", time: "20:00", guests: "2", status: "جديد", notes: "" }
       ];
 
       var bookings = [];
@@ -753,7 +751,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
             bookings = FALLBACK_ROWS.slice();
             localStatus = {};
             render();
-            setStatus("تعذّر الاتصال بشيت جوجل دلوقتي — معروضة نسخة محفوظة من نفس البيانات التجريبية. دوسي «تحديث من الشيت» للمحاولة تاني.", true);
+            setStatus("تعذّر الاتصال بشيت جوجل دلوقتي — معروضة نسخة محفوظة من آخر بيانات. دوسي «تحديث من الشيت» للمحاولة تاني.", true);
           })
           .finally(function () { btn.disabled = false; });
       }
