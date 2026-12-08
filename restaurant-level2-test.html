@@ -637,5 +637,43 @@ resize();sync();}
 })();
 
 </script>
+<script>
+/* Live menu: rows in the sheet tab "المنيو" (name, price, category, available) show up as dishes.
+   Existing dishes with the same name are skipped. Read-only, no keys. */
+(function(){
+var URL="https://docs.google.com/spreadsheets/d/1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY/export?format=csv&gid=641822985";
+function csv(t){var r=[],row=[],f="",q=false,i,c;for(i=0;i<t.length;i++){c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(f);r.push(row);row=[];f=""}else f+=c}
+if(f!==""||row.length){row.push(f);r.push(row)}return r}
+function norm(s){return String(s||"").replace(/\s+/g," ").trim()}
+function run(){
+var wrap=document.getElementById("menuwrap");if(!wrap||!window.fetch)return;
+fetch(URL,{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
+if(!t)return;var rows=csv(t).slice(1);
+var have={};[].forEach.call(wrap.querySelectorAll(".item h4"),function(h){have[norm(h.textContent)]=1});
+var secs={};[].forEach.call(wrap.querySelectorAll("section.cat"),function(s){var h=s.querySelector(".ch");if(h)secs[norm(h.textContent)]=s});
+var chips=document.querySelector("#chips .wrap");var n=0;
+rows.forEach(function(r){
+var name=norm(r[0]),price=parseFloat(String(r[1]||"").replace(/[^\d.]/g,"")),cat=norm(r[2]),av=norm(r[3]);
+if(!name||!isFinite(price)||price<=0||have[name])return;
+if(av==="لا"||av==="no"||av==="0")return;
+if(!cat)cat="أطباق رئيسية";
+var sec=secs[cat];
+if(!sec){sec=document.createElement("section");sec.className="cat";sec.id="sheet-"+Object.keys(secs).length;
+var h3=document.createElement("h3");h3.className="ch";h3.textContent=cat;sec.appendChild(h3);sec.appendChild(document.createElement("ul"));wrap.appendChild(sec);secs[cat]=sec;
+if(chips){var a=document.createElement("a");a.href="#"+sec.id;a.textContent=cat;chips.appendChild(a)}}
+var ul=sec.querySelector("ul");
+var li=document.createElement("li");li.className="item";
+var it=document.createElement("div");it.className="it";var h4=document.createElement("h4");h4.textContent=name;it.appendChild(h4);
+var side=document.createElement("div");side.className="side";
+var pr=document.createElement("span");pr.className="price";pr.appendChild(document.createTextNode(String(price)));var sm=document.createElement("small");sm.textContent=" ر.س";pr.appendChild(sm);
+var ad=document.createElement("a");ad.className="add";ad.target="_blank";ad.rel="noopener";
+ad.href="https://wa.me/966500000000?text="+encodeURIComponent("السلام عليكم، حابب أطلب: "+name+" (طلب تجريبي)");
+ad.setAttribute("aria-label","اطلب "+name+" عبر واتساب");ad.textContent="اطلب +";
+side.appendChild(pr);side.appendChild(ad);li.appendChild(it);li.appendChild(side);ul.appendChild(li);have[name]=1;n++});
+}).catch(function(){})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+})();
+</script>
+
 </body>
 </html>
