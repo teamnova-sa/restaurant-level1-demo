@@ -317,7 +317,44 @@
         color: var(--muted);
         font-size: 0.92rem;
       }
-    </style>
+          /* ---------- تابات اللوحة ---------- */
+      .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 4px; margin-top: 8px; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { flex: none; background: var(--navy-2); color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 18px; font-weight: 800; font-size: 1rem; min-height: 44px; position: relative; }
+      .tab.active { background: var(--gold); color: #1a1405; border-color: var(--gold); }
+      .tab .dot { position: absolute; top: 2px; inset-inline-start: 4px; background: var(--bad); color: #fff; border-radius: 999px; font-size: 0.72rem; min-width: 18px; height: 18px; line-height: 18px; text-align: center; display: none; }
+      .pane { display: none; padding-top: 6px; }
+      .pane.active { display: block; }
+      .tools-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+      .btn-line { display: inline-flex; align-items: center; background: transparent; color: var(--gold-soft); border: 1.5px solid var(--line); border-radius: 10px; padding: 4px 16px; font-weight: 800; text-decoration: none; min-height: 44px; font-size: 0.98rem; }
+      .btn-line.on { background: rgba(63,174,106,0.16); color: #6fce93; border-color: var(--ok); }
+      .box { background: var(--card); border: 1px solid rgba(169,180,204,0.18); border-radius: var(--radius); padding: 14px 16px; margin-top: 12px; }
+      .box h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 900; }
+      .box .row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed rgba(169,180,204,0.16); font-weight: 600; }
+      .box .row:last-child { border-bottom: none; }
+      .box .row span:first-child { color: var(--muted); }
+      .box .row span:last-child { text-align: left; word-break: break-word; }
+      .tag { display: inline-block; font-size: 0.8rem; font-weight: 800; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--gold-soft); margin-inline-start: 6px; }
+      .tag.on { color: #6fce93; border-color: var(--ok); background: rgba(63,174,106,0.16); }
+      .tag.off { color: #f09191; border-color: var(--bad); background: rgba(217,95,95,0.15); }
+      .tag.warn { color: #f0c36a; border-color: var(--gold); }
+      .bar { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-weight: 700; font-size: 0.95rem; }
+      .bar .nm { flex: 0 0 38%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .bar .fill { height: 14px; border-radius: 8px; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); min-width: 4px; }
+      .bar .v { color: var(--muted); font-size: 0.9rem; }
+      .stars { color: var(--gold-soft); letter-spacing: 2px; }
+      .reply { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+      .reply input { flex: 1 1 160px; background: var(--navy); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 12px; }
+      .reply button { background: var(--gold); color: #1a1405; border: none; border-radius: 10px; font-weight: 900; padding: 4px 16px; }
+      .reply-out { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: rgba(201,162,75,0.10); border: 1px dashed var(--gold); }
+      .search { width: 100%; background: var(--navy-2); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 14px; margin-top: 14px; }
+      .toast { position: fixed; top: 12px; inset-inline: 12px; max-width: 460px; margin: 0 auto; background: var(--gold); color: #1a1405; border-radius: 14px; padding: 12px 16px; font-weight: 900; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 50; display: none; }
+      .imgprev { width: 100%; max-height: 140px; object-fit: cover; border-radius: 12px; margin-top: 8px; }
+      .real, .demoonly { display: inline-block; font-size: 0.78rem; font-weight: 800; padding: 1px 10px; border-radius: 999px; margin-inline-start: 8px; vertical-align: middle; }
+      .real { color: #6fce93; border: 1px solid var(--ok); }
+      .demoonly { color: #f0c36a; border: 1px solid var(--gold); }
+
+</style>
 </head>
 <body>
 
@@ -383,7 +420,24 @@
           </div>
         </div>
 
-        <div class="stats">
+                <nav class="tabs" id="tabs" aria-label="أقسام اللوحة">
+          <button class="tab active" type="button" data-pane="res">الحجوزات<span class="dot" id="dotRes"></span></button>
+          <button class="tab" type="button" data-pane="orders">الطلبات<span class="dot" id="dotOrders"></span></button>
+          <button class="tab" type="button" data-pane="menu">المنيو</button>
+          <button class="tab" type="button" data-pane="offers">العروض</button>
+          <button class="tab" type="button" data-pane="hours">المواعيد</button>
+          <button class="tab" type="button" data-pane="reviews">التقييمات</button>
+          <button class="tab" type="button" data-pane="customers">العملاء</button>
+          <button class="tab" type="button" data-pane="stats">الإحصائيات</button>
+          <button class="tab" type="button" data-pane="info">المعلومات</button>
+        </nav>
+        <div class="tools-row"><button class="btn-line" id="bellBtn" type="button">🔔 تنبيه الطلبات والحجوزات: موقّف</button></div>
+        <div class="local-note" style="margin-top:10px"><strong>إيه الحقيقي وإيه تجريبي؟</strong>
+          <span class="real">من الشيت</span> الحجوزات، الطلبات، المنيو، العروض، المواعيد، التقييمات، المعلومات، العملاء والإحصائيات بتتقرأ مباشرة من شيت جوجل.
+          <span class="demoonly">تجريبي</span> تغيير حالة الطلب والرد على التقييم بيفضلوا في متصفحك بس (من غير سيرفر مش بيتحفظوا). التنبيه بيشتغل والصفحة مفتوحة بس.</div>
+        <div class="pane active" id="pane-res">
+
+<div class="stats">
           <div class="stat today"><div class="num" id="stToday">–</div><div class="lbl">حجوزات اليوم</div></div>
           <div class="stat new"><div class="num" id="stNew">–</div><div class="lbl">جديد</div></div>
           <div class="stat ok"><div class="num" id="stOk">–</div><div class="lbl">مؤكد</div></div>
@@ -419,7 +473,74 @@
         <div class="cards" id="cards"></div>
         <div class="empty" id="emptyMsg" style="display:none">لا توجد حجوزات مطابقة للفلترة الحالية.</div>
 
-        <p class="foot">لوحة تحكم تجريبية — مطعم النجوم (عينة) · كل الأسماء والأرقام وهمية للعرض فقط · إصدار 4</p>
+                </div>
+        <div class="pane" id="pane-orders">
+          <div class="box"><h3>الطلبات <span class="real">من الشيت</span></h3>
+            <div class="chips" id="ordChips"></div>
+            <p class="status-line" id="ordLine"></p>
+            <div class="local-note"><strong>ملحوظة:</strong> تغيير حالة الطلب (جديد، بيتحضّر، جاهز، اتسلّم) <strong>محلي في متصفحك بس</strong> <span class="demoonly">تجريبي</span>. الحالة الحقيقية بتتغيّر من عمود «الحالة» في شيت الطلبات.</div>
+          </div>
+          <div class="cards" id="ordCards"></div>
+        </div>
+        <div class="pane" id="pane-menu">
+          <div class="box"><h3>المنيو <span class="real">من الشيت</span></h3>
+            <p class="status-line" id="menuLine"></p>
+            <p>إضافة طبق = صف جديد. حذف طبق = مسح الصف. «نفد» = اكتبي «لا» في عمود «متوفر». صفحة المستوى ٢ بتتحدّث لوحدها.</p>
+            <div class="tools-row"><a class="btn-line" id="lnkMenu" target="_blank" rel="noopener">افتح شيت المنيو</a></div>
+          </div>
+          <div class="box" id="menuList"></div>
+        </div>
+        <div class="pane" id="pane-offers">
+          <div class="box"><h3>العروض والخصومات <span class="real">من الشيت</span></h3>
+            <p class="status-line" id="offLine"></p>
+            <p>تشغيل أو إيقاف عرض: غيّري «مفعّل» (نعم / لا). العرض الشغّال بيظهر كبانر أعلى صفحة المستوى ٢ لحد تاريخ «ينتهي».</p>
+            <div class="tools-row"><a class="btn-line" id="lnkOffers" target="_blank" rel="noopener">افتح شيت العروض</a></div>
+            <div class="local-note"><strong>ملحوظة:</strong> كود الخصم هنا للعرض والإعلان بس <span class="demoonly">تجريبي</span>. تطبيقه على الحساب محتاج نظام طلبات حقيقي.</div>
+          </div>
+          <div id="offList"></div>
+        </div>
+        <div class="pane" id="pane-hours">
+          <div class="box"><h3>مواعيد العمل والإجازات <span class="real">من الشيت</span></h3>
+            <p class="status-line" id="hrLine"></p>
+            <p>«مقفول النهاردة» من شيت المعلومات (مغلق النهاردة = نعم) أو يوم مغلق = نعم أو تاريخ في الإجازات. بيظهر تنبيه في صفحة المستوى ٢ والمواعيد بتتحدّث فيها.</p>
+            <div class="tools-row"><a class="btn-line" id="lnkHours" target="_blank" rel="noopener">شيت المواعيد</a><a class="btn-line" id="lnkHol" target="_blank" rel="noopener">شيت الإجازات</a><a class="btn-line" id="lnkInfo2" target="_blank" rel="noopener">شيت المعلومات</a></div>
+          </div>
+          <div class="box" id="hrWeek"></div>
+          <div class="box" id="hrHol"></div>
+        </div>
+        <div class="pane" id="pane-reviews">
+          <div class="box"><h3>تقييمات العملاء <span class="real">من الشيت</span></h3>
+            <p class="status-line" id="rvLine"></p>
+            <div class="local-note"><strong>ملحوظة:</strong> الرد من هنا <strong>محلي في متصفحك بس</strong> <span class="demoonly">تجريبي</span> ومش بيوصل للعميل. للرد الحقيقي اكتبي في عمود «الرد» في شيت التقييمات.</div>
+            <div class="tools-row"><a class="btn-line" id="lnkRev" target="_blank" rel="noopener">افتح شيت التقييمات</a></div>
+          </div>
+          <div id="rvList"></div>
+        </div>
+        <div class="pane" id="pane-customers">
+          <div class="box"><h3>قائمة العملاء <span class="real">من الشيت</span></h3>
+            <p>بتتجمّع تلقائي من الطلبات والحجوزات حسب رقم الموبايل.</p>
+            <input class="search" id="custSearch" type="search" placeholder="دوّري بالاسم أو الرقم">
+          </div>
+          <div id="custList"></div>
+        </div>
+        <div class="pane" id="pane-stats">
+          <div class="box"><h3>إحصائيات بسيطة <span class="real">من الشيت</span></h3><p class="status-line" id="stLine"></p></div>
+          <div class="stats" id="stCards"></div>
+          <div class="box"><h3>أكتر الأطباق طلبًا</h3><div id="stTop"></div></div>
+          <div class="box"><h3>الطلبات والحجوزات في اليوم</h3><div id="stDays"></div></div>
+          <div class="box"><h3>أوقات الذروة (طلبات + حجوزات)</h3><div id="stHours"></div></div>
+        </div>
+        <div class="pane" id="pane-info">
+          <div class="box"><h3>معلومات المطعم <span class="real">من الشيت</span></h3>
+            <p>الرقم والعنوان والسوشيال والإغلاق بتتقرأ منها صفحة المستوى ٢. لو حطّيتي رابط شعار أو غلاف (لينك صورة) بيظهر هنا للمعاينة.</p>
+            <div class="tools-row"><a class="btn-line" id="lnkInfo" target="_blank" rel="noopener">افتح شيت المعلومات</a></div>
+          </div>
+          <div class="box" id="infoBox"></div>
+          <div id="infoImgs"></div>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+
+<p class="foot">لوحة تحكم تجريبية — مطعم النجوم (عينة) · كل الأسماء والأرقام وهمية للعرض فقط · إصدار 4</p>
       </div>
     </section>
 
@@ -661,5 +782,268 @@
   
 
 
+<script>
+(function () {
+  var SID = "1ZrlW_SK325VryQUUptnAMlqMJDjwO-KUmlDNN5B_4JY";
+  var GID = { res: 0, menu: 641822985, orders: 338729080, offers: 1664447518, hours: 1606194356, hol: 1302554333, info: 435423852, rev: 986872514 };
+  var D = {}; // بيانات كل تاب (مصفوفة كائنات)
+  var ordLocal = {}, revLocal = {}, ordFilter = "";
+  var ORD_ST = ["جديد", "بيتحضّر", "جاهز", "اتسلّم"];
+  var DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  var bell = false, baseCounts = null, audioCtx = null, unseen = { res: 0, orders: 0 };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  function url(gid) { return "https://docs.google.com/spreadsheets/d/" + SID + "/export?format=csv&gid=" + gid + "&t=" + Date.now(); }
+  function editUrl(gid) { return "https://docs.google.com/spreadsheets/d/" + SID + "/edit?gid=" + gid; }
+  function num(v) { var n = parseFloat(String(v == null ? "" : v).replace(/[^\d.]/g, "")); return isFinite(n) ? n : 0; }
+  function s(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim(); }
+  function objs(text) {
+    var rows = parseCSV(text), H = (rows[0] || []).map(s), out = [];
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i], o = {}, any = false;
+      for (var j = 0; j < H.length; j++) { o[H[j]] = s(r[j]); if (o[H[j]]) any = true; }
+      if (any) out.push(o);
+    }
+    return out;
+  }
+  function get(key) {
+    return fetch(url(GID[key]), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { D[key] = objs(t); return D[key]; });
+  }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function yes(v) { v = s(v); return v === "نعم" || v === "yes" || v === "1"; }
+  function line(id, msg, bad) { var e = $(id); clear(e); var sp = el("span", bad ? "err" : "", msg); e.appendChild(sp); }
+  function nowHM() { var n = new Date(); return String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0"); }
+  function empty(box, msg) { box.appendChild(el("div", "empty", msg)); }
+
+  /* ---------- تابات ---------- */
+  function openPane(name) {
+    [].forEach.call(document.querySelectorAll(".tab"), function (t) { t.classList.toggle("active", t.getAttribute("data-pane") === name); });
+    [].forEach.call(document.querySelectorAll(".pane"), function (p) { p.classList.toggle("active", p.id === "pane-" + name); });
+    if (name === "orders") { unseen.orders = 0; dots(); }
+    if (name === "res") { unseen.res = 0; dots(); }
+    if (name !== "res") loadFor(name);
+  }
+  function dots() {
+    [["dotRes", unseen.res], ["dotOrders", unseen.orders]].forEach(function (x) { var e = $(x[0]); e.textContent = x[1]; e.style.display = x[1] ? "block" : "none"; });
+  }
+  $("tabs").addEventListener("click", function (e) {
+    var t = e.target; while (t && !(t.classList && t.classList.contains("tab"))) t = t.parentNode;
+    if (t) openPane(t.getAttribute("data-pane"));
+  });
+  ["lnkMenu:menu", "lnkOffers:offers", "lnkHours:hours", "lnkHol:hol", "lnkInfo2:info", "lnkInfo:info", "lnkRev:rev"].forEach(function (p) { var a = p.split(":"); $(a[0]).href = editUrl(GID[a[1]]); });
+
+  function loadFor(name) {
+    var need = { orders: ["orders"], menu: ["menu"], offers: ["offers"], hours: ["hours", "hol", "info"], reviews: ["rev"], customers: ["orders", "res"], stats: ["orders", "res", "menu"], info: ["info"] }[name] || [];
+    var jobs = need.map(function (k) { return k === "res" ? getRes() : get(k); });
+    Promise.all(jobs).then(function () { draw(name); }).catch(function () { drawErr(name); });
+  }
+  function getRes() { return fetch(url(0), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { D.res = objs(t); return D.res; }); }
+  function drawErr(name) {
+    var m = "تعذّر الاتصال بشيت جوجل دلوقتي، جرّبي تاني بعد شوية.";
+    ({ orders: "ordLine", menu: "menuLine", offers: "offLine", hours: "hrLine", reviews: "rvLine", stats: "stLine" }[name] || null) && line({ orders: "ordLine", menu: "menuLine", offers: "offLine", hours: "hrLine", reviews: "rvLine", stats: "stLine" }[name], m, true);
+  }
+  function draw(name) { ({ orders: dOrders, menu: dMenu, offers: dOffers, hours: dHours, reviews: dReviews, customers: dCust, stats: dStats, info: dInfo }[name] || function () { })(); }
+
+  /* ---------- الطلبات ---------- */
+  function ordStatus(o, i) { return ordLocal.hasOwnProperty(o["رقم"]) ? ordLocal[o["رقم"]] : (s(o["الحالة"]) || "جديد"); }
+  function dOrders() {
+    var list = D.orders || [], chips = $("ordChips"), cards = $("ordCards"), counts = {};
+    ORD_ST.forEach(function (x) { counts[x] = 0; });
+    list.forEach(function (o, i) { var st = ordStatus(o, i); counts[st] = (counts[st] || 0) + 1; });
+    clear(chips);
+    [""].concat(ORD_ST).forEach(function (st) {
+      var b = el("button", "chip" + (ordFilter === st ? " active" : ""), st || "الكل");
+      var c = el("span", "cnt", " (" + (st ? (counts[st] || 0) : list.length) + ")"); b.appendChild(c); b.type = "button";
+      b.addEventListener("click", function () { ordFilter = st; dOrders(); });
+      chips.appendChild(b);
+    });
+    clear(cards);
+    var shown = 0;
+    list.slice().reverse().forEach(function (o) {
+      var i = list.indexOf(o), st = ordStatus(o, i);
+      if (ordFilter && st !== ordFilter) return;
+      shown++;
+      var c = el("article", "booking" + (ordLocal.hasOwnProperty(o["رقم"]) ? " changed" : ""));
+      var top = el("div", "top"), l = el("div"); l.appendChild(el("div", "name", "طلب #" + o["رقم"] + " — " + o["الاسم"])); l.appendChild(el("div", "phone", o["الموبايل"]));
+      top.appendChild(l); top.appendChild(el("span", "pill " + (st === "اتسلّم" ? "ok" : st === "جديد" ? "new" : "bad"), st)); c.appendChild(top);
+      var m = el("div", "meta");
+      [["الطلب", o["الطلب"]], ["الإجمالي", o["الإجمالي"] + " ر.س"], ["الوقت", o["التاريخ"] + " " + o["الوقت"]]].forEach(function (x) { var sp = el("span"); sp.appendChild(el("b", "", x[0] + ": ")); sp.appendChild(document.createTextNode(x[1])); m.appendChild(sp); });
+      c.appendChild(m);
+      var ch = el("div", "change"); ch.appendChild(el("label", "", "حالة الطلب:"));
+      var sel = el("select"); ORD_ST.forEach(function (x) { var op = el("option", "", x); op.value = x; sel.appendChild(op); }); sel.value = st;
+      sel.addEventListener("change", function () { if (sel.value === (s(o["الحالة"]) || "جديد")) delete ordLocal[o["رقم"]]; else ordLocal[o["رقم"]] = sel.value; dOrders(); });
+      ch.appendChild(sel); var tg = el("span", "changed-tag", "اتغيّرت محليًا بس"); ch.appendChild(tg); c.appendChild(ch);
+      cards.appendChild(c);
+    });
+    if (!shown) empty(cards, "مفيش طلبات بالحالة دي.");
+    line("ordLine", "تمت قراءة الشيت — " + list.length + " طلب · آخر تحديث " + nowHM());
+  }
+
+  /* ---------- المنيو ---------- */
+  function dMenu() {
+    var list = D.menu || [], box = $("menuList"), out = 0;
+    clear(box); box.appendChild(el("h3", "", "الأطباق في الشيت"));
+    list.forEach(function (m) {
+      var off = s(m["متوفر"]) === "لا"; if (off) out++;
+      var r = el("div", "row"), a = el("span", "", m["الصنف"] + " · " + m["التصنيف"]); var b = el("span", "", m["السعر"] + " ر.س");
+      b.appendChild(el("span", "tag " + (off ? "off" : "on"), off ? "نفد" : "متوفر")); r.appendChild(a); r.appendChild(b); box.appendChild(r);
+    });
+    line("menuLine", list.length + " طبق في الشيت · " + out + " نفد · آخر تحديث " + nowHM());
+  }
+
+  /* ---------- العروض ---------- */
+  function offerActive(o) { var e = s(o["ينتهي"]); return yes(o["مفعّل"]) && (!e || e >= todayStr()); }
+  function dOffers() {
+    var list = D.offers || [], box = $("offList"); clear(box);
+    list.forEach(function (o) {
+      var b = el("div", "box"), act = offerActive(o);
+      var h = el("h3", "", o["العنوان"]); h.appendChild(el("span", "tag " + (act ? "on" : "off"), act ? "شغّال" : (yes(o["مفعّل"]) ? "منتهي" : "موقّف"))); b.appendChild(h);
+      b.appendChild(el("p", "", o["النص"]));
+      [["كود الخصم", o["كود الخصم"]], ["نسبة الخصم", o["نسبة الخصم"] + "٪"], ["ينتهي", o["ينتهي"] || "من غير تاريخ"]].forEach(function (x) { var r = el("div", "row"); r.appendChild(el("span", "", x[0])); r.appendChild(el("span", "", x[1])); b.appendChild(r); });
+      box.appendChild(b);
+    });
+    if (!list.length) empty(box, "مفيش عروض في الشيت.");
+    line("offLine", list.filter(offerActive).length + " عرض شغّال من " + list.length + " · آخر تحديث " + nowHM());
+  }
+
+  /* ---------- المواعيد ---------- */
+  function closedToday() {
+    var info = {}; (D.info || []).forEach(function (r) { info[r["الحقل"]] = r["القيمة"]; });
+    var t = todayStr(), dn = DAYS[new Date().getDay()], why = "";
+    if (yes(info["مغلق النهاردة"])) why = info["رسالة الإغلاق"] || "مقفول النهاردة";
+    (D.hours || []).forEach(function (h) { if (h["اليوم"] === dn && yes(h["مغلق"])) why = why || ("مقفول يوم " + dn); });
+    (D.hol || []).forEach(function (h) { if (h["التاريخ"] === t) why = why || ("إجازة: " + (h["السبب"] || "")); });
+    return why;
+  }
+  function dHours() {
+    var wk = $("hrWeek"), hol = $("hrHol"); clear(wk); clear(hol);
+    wk.appendChild(el("h3", "", "مواعيد الأسبوع"));
+    (D.hours || []).forEach(function (h) { var r = el("div", "row"); r.appendChild(el("span", "", h["اليوم"])); var v = el("span", "", yes(h["مغلق"]) ? "مغلق" : (h["من"] + " → " + h["إلى"])); r.appendChild(v); wk.appendChild(r); });
+    hol.appendChild(el("h3", "", "الإجازات"));
+    (D.hol || []).forEach(function (h) { var r = el("div", "row"); r.appendChild(el("span", "", h["التاريخ"])); r.appendChild(el("span", "", h["السبب"])); hol.appendChild(r); });
+    var w = closedToday();
+    line("hrLine", w ? ("النهاردة: " + w) : ("النهاردة مفتوح · آخر تحديث " + nowHM()), !!w);
+  }
+
+  /* ---------- التقييمات ---------- */
+  function dReviews() {
+    var list = D.rev || [], box = $("rvList"); clear(box);
+    var sum = 0; list.forEach(function (r) { sum += num(r["التقييم"]); });
+    list.forEach(function (r, i) {
+      var b = el("div", "box"), n = Math.max(0, Math.min(5, Math.round(num(r["التقييم"]))));
+      var h = el("h3", "", r["الاسم"] + " "); h.appendChild(el("span", "stars", "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n))); b.appendChild(h);
+      b.appendChild(el("p", "", r["التعليق"])); b.appendChild(el("div", "status-line", r["التاريخ"]));
+      var rep = revLocal.hasOwnProperty(i) ? revLocal[i] : "", real = r["الرد"];
+      if (real) { var o = el("div", "reply-out"); o.appendChild(el("b", "", "رد المطعم (من الشيت): ")); o.appendChild(document.createTextNode(real)); b.appendChild(o); }
+      else if (rep) { var o2 = el("div", "reply-out"); o2.appendChild(el("b", "", "ردّك (محلي، تجريبي): ")); o2.appendChild(document.createTextNode(rep)); b.appendChild(o2); }
+      else {
+        var f = el("div", "reply"), inp = el("input"); inp.placeholder = "اكتبي ردّك (تجريبي)"; inp.setAttribute("aria-label", "رد على التقييم");
+        var bt = el("button", "", "رد"); bt.type = "button"; bt.addEventListener("click", function () { if (inp.value.trim()) { revLocal[i] = inp.value.trim(); dReviews(); } });
+        f.appendChild(inp); f.appendChild(bt); b.appendChild(f);
+      }
+      box.appendChild(b);
+    });
+    if (!list.length) empty(box, "مفيش تقييمات.");
+    line("rvLine", list.length + " تقييم · المتوسط " + (list.length ? (sum / list.length).toFixed(1) : "–") + " من 5 · آخر تحديث " + nowHM());
+  }
+
+  /* ---------- العملاء ---------- */
+  function customers() {
+    var m = {};
+    function add(phone, name, kind, amt, date) {
+      phone = s(phone); if (!phone) return;
+      var c = m[phone] || (m[phone] = { name: name, phone: phone, orders: 0, res: 0, spent: 0, last: "" });
+      c.name = c.name || name; if (kind === "o") { c.orders++; c.spent += amt; } else c.res++;
+      if (date > c.last) c.last = date;
+    }
+    (D.orders || []).forEach(function (o) { add(o["الموبايل"], o["الاسم"], "o", num(o["الإجمالي"]), o["التاريخ"]); });
+    var rr = D.res || []; rr.forEach(function (r) { var k = Object.keys(r); add(r[k[1]], r[k[0]], "r", 0, r[k[2]]); });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.spent - a.spent || (b.last > a.last ? 1 : -1); });
+  }
+  function dCust() {
+    var q = s($("custSearch").value), box = $("custList"); clear(box);
+    var list = customers().filter(function (c) { return !q || c.name.indexOf(q) >= 0 || c.phone.indexOf(q) >= 0; });
+    list.forEach(function (c) {
+      var b = el("div", "box"); b.appendChild(el("h3", "", c.name)); var p = el("div", "phone", c.phone); p.style.color = "var(--muted)"; p.style.direction = "ltr"; p.style.textAlign = "right"; b.appendChild(p);
+      [["طلبات", c.orders], ["حجوزات", c.res], ["إجمالي الطلبات", c.spent + " ر.س"], ["آخر نشاط", c.last || "–"]].forEach(function (x) { var r = el("div", "row"); r.appendChild(el("span", "", x[0])); r.appendChild(el("span", "", String(x[1]))); b.appendChild(r); });
+      box.appendChild(b);
+    });
+    if (!list.length) empty(box, "مفيش عملاء مطابقين.");
+  }
+  $("custSearch").addEventListener("input", dCust);
+
+  /* ---------- الإحصائيات ---------- */
+  function bars(box, rows, suffix) {
+    clear(box); var mx = 0; rows.forEach(function (r) { if (r[1] > mx) mx = r[1]; });
+    rows.forEach(function (r) { var b = el("div", "bar"); b.appendChild(el("span", "nm", r[0])); var f = el("span", "fill"); f.style.width = Math.max(4, Math.round(r[1] / (mx || 1) * 50)) + "%"; b.appendChild(f); b.appendChild(el("span", "v", r[1] + (suffix || ""))); box.appendChild(b); });
+    if (!rows.length) empty(box, "لسه مفيش بيانات.");
+  }
+  function dStats() {
+    var os = D.orders || [], rs = D.res || [], dish = {}, days = {}, hours = {}, rev = 0;
+    os.forEach(function (o) {
+      rev += num(o["الإجمالي"]);
+      s(o["الطلب"]).split(/[؛;]/).forEach(function (p) { p = s(p); if (!p) return; var m = p.match(/^(.*?)\s*[x×]\s*(\d+)$/i); var n = m ? s(m[1]) : p, q = m ? parseInt(m[2], 10) : 1; dish[n] = (dish[n] || 0) + q; });
+      var d = o["التاريخ"]; days[d] = days[d] || [0, 0]; days[d][0]++;
+      var h = parseInt(String(o["الوقت"]).split(":")[0], 10); if (isFinite(h)) hours[h] = (hours[h] || 0) + 1;
+    });
+    rs.forEach(function (r) { var k = Object.keys(r), d = r[k[2]]; days[d] = days[d] || [0, 0]; days[d][1]++; var h = parseInt(String(r[k[3]]).split(":")[0], 10); if (isFinite(h)) hours[h] = (hours[h] || 0) + 1; });
+    var c = $("stCards"); clear(c);
+    [["طلبات", os.length, "today"], ["حجوزات", rs.length, "new"], ["إجمالي الطلبات (ر.س)", rev, "ok"], ["متوسط الطلب (ر.س)", os.length ? Math.round(rev / os.length) : 0, "bad"]].forEach(function (x) {
+      var d = el("div", "stat " + x[2]); d.appendChild(el("div", "num", String(x[1]))); d.appendChild(el("div", "lbl", x[0])); c.appendChild(d);
+    });
+    bars($("stTop"), Object.keys(dish).map(function (k) { return [k, dish[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6), " ×");
+    var dk = Object.keys(days).sort(); clear($("stDays"));
+    dk.forEach(function (k) { var b = el("div", "bar"); b.appendChild(el("span", "nm", k)); b.appendChild(el("span", "v", "طلبات " + days[k][0] + " · حجوزات " + days[k][1])); $("stDays").appendChild(b); });
+    if (!dk.length) empty($("stDays"), "لسه مفيش بيانات.");
+    bars($("stHours"), Object.keys(hours).map(function (k) { return [String(k).padStart(2, "0") + ":00", hours[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6), "");
+    line("stLine", "من " + os.length + " طلب و" + rs.length + " حجز · آخر تحديث " + nowHM());
+  }
+
+  /* ---------- المعلومات ---------- */
+  function dInfo() {
+    var box = $("infoBox"), im = $("infoImgs"); clear(box); clear(im);
+    var info = {}; (D.info || []).forEach(function (r) { info[r["الحقل"]] = r["القيمة"]; });
+    box.appendChild(el("h3", "", "بيانات التواصل"));
+    (D.info || []).forEach(function (r) { if (/رابط|رسالة/.test(r["الحقل"])) return; var x = el("div", "row"); x.appendChild(el("span", "", r["الحقل"])); x.appendChild(el("span", "", r["القيمة"])); box.appendChild(x); });
+    [["رابط الشعار", "الشعار"], ["رابط الغلاف", "الغلاف"]].forEach(function (p) {
+      var u = s(info[p[0]]), b = el("div", "box"); b.appendChild(el("h3", "", p[1]));
+      if (/^https:\/\//.test(u)) { var i = el("img", "imgprev"); i.alt = p[1]; i.src = u; i.referrerPolicy = "no-referrer"; b.appendChild(i); }
+      else b.appendChild(el("p", "", "مفيش رابط صورة في الشيت. حطّي لينك الصورة في خانة «" + p[0] + "» وهتظهر هنا."));
+      im.appendChild(b);
+    });
+  }
+
+  /* ---------- التنبيه ---------- */
+  function beep() {
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); var o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value = 880; g.gain.value = 0.15; o.start(); o.stop(audioCtx.currentTime + 0.25); } catch (e) { }
+  }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(function () { t.style.display = "none"; }, 6000); }
+  $("bellBtn").addEventListener("click", function () {
+    bell = !bell; this.classList.toggle("on", bell); this.textContent = "🔔 تنبيه الطلبات والحجوزات: " + (bell ? "شغّال (والصفحة مفتوحة)" : "موقّف");
+    if (bell) { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.resume) audioCtx.resume(); } catch (e) { } beep(); }
+  });
+  function poll() {
+    if (document.hidden || $("dashView").style.display !== "block") return;
+    Promise.all([get("orders"), getRes()]).then(function () {
+      var c = { o: D.orders.length, r: D.res.length };
+      if (baseCounts) {
+        var no = c.o - baseCounts.o, nr = c.r - baseCounts.r;
+        if (no > 0) { unseen.orders += no; } if (nr > 0) { unseen.res += nr; }
+        if ((no > 0 || nr > 0) && bell) { beep(); toast((no > 0 ? "طلب جديد: " + no + " " : "") + (nr > 0 ? "حجز جديد: " + nr : "")); }
+        dots();
+        if ($("pane-orders").classList.contains("active")) dOrders();
+      }
+      baseCounts = c;
+    }).catch(function () { });
+  }
+  setInterval(poll, 20000);
+  var _t = setInterval(function () { if ($("dashView").style.display === "block" && !baseCounts) poll(); }, 3000);
+  setTimeout(function () { clearInterval(_t); }, 60000);
+})();
+
+</script>
 </body>
 </html>
