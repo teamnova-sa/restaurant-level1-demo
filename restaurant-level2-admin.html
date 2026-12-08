@@ -430,9 +430,9 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
         <p class="sub">لوحة تحكم الحجوزات</p>
         <div style="height:18px"></div>
         <label for="pw">كلمة المرور</label>
-        <input type="password" id="pw" inputmode="text" placeholder="اكتبي كلمة المرور">
+        <input type="password" id="pw" inputmode="text" placeholder="اكتب كلمة المرور">
         <button type="submit" class="btn-gold">دخول اللوحة</button>
-        <div class="login-error" id="loginError">كلمة المرور غلط — جرّبي تاني.</div>
+        <div class="login-error" id="loginError">كلمة المرور غلط — حاول مرة أخرى.</div>
         
       </form>
     </section>
@@ -565,7 +565,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
         { name: "كريم عبد العزيز", phone: "1000000003", date: "2026-12-09", time: "13:00", guests: "6", status: "جديد", notes: "عائلة" },
         { name: "سارة الحربي", phone: "1000000004", date: "2026-12-09", time: "18:00", guests: "3", status: "مؤكد", notes: "" },
         { name: "محمد الشريف", phone: "1000000005", date: "2026-12-09", time: "21:00", guests: "5", status: "جديد", notes: "" },
-        { name: "ليلى حسن", phone: "1000000006", date: "2026-12-10", time: "12:30", guests: "2", status: "ملغي", notes: "ألغى بالتليفون" },
+        { name: "ليلى حسن", phone: "1000000006", date: "2026-12-10", time: "12:30", guests: "2", status: "ملغي", notes: "ألغى بالاتصال" },
         { name: "عمر فاروق", phone: "1000000007", date: "2026-12-10", time: "19:30", guests: "4", status: "مؤكد", notes: "كرسي أطفال" },
         { name: "هدى الناصر", phone: "1000000008", date: "2026-12-10", time: "20:00", guests: "2", status: "جديد", notes: "" }
       ];
@@ -716,8 +716,8 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
         document.getElementById("emptyMsg").style.display = shown ? "none" : "block";
         var rl = document.getElementById("resultsLine");
         if (!bookings.length) rl.textContent = "";
-        else if (fStatus) rl.textContent = "معروض دلوقتي " + shown + " حجز بحالة «" + fStatus + "» من أصل " + bookings.length;
-        else rl.textContent = "معروض دلوقتي كل الحجوزات (" + shown + ")";
+        else if (fStatus) rl.textContent = "معروض الآن " + shown + " حجوزات بحالة «" + fStatus + "» من أصل " + bookings.length;
+        else rl.textContent = "معروض الآن كل الحجوزات (" + shown + ")";
       }
 
       function setStatus(msg, isError) {
@@ -751,7 +751,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
             bookings = FALLBACK_ROWS.slice();
             localStatus = {};
             render();
-            setStatus("تعذّر الاتصال بشيت جوجل دلوقتي — معروضة نسخة محفوظة من آخر بيانات. دوسي «تحديث من الشيت» للمحاولة تاني.", true);
+            setStatus("تعذّر الاتصال بشيت جوجل الآن — معروضة نسخة محفوظة من آخر بيانات. اضغط «تحديث من الشيت» للمحاولة مرة أخرى.", true);
           })
           .finally(function () { btn.disabled = false; });
       }
@@ -798,7 +798,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
   var GID = { res: 0, menu: 641822985, orders: 338729080, offers: 1664447518, hours: 1606194356, hol: 1302554333, info: 435423852, rev: 986872514 };
   var D = {}; // بيانات كل تاب (مصفوفة كائنات)
   var ordLocal = {}, revLocal = {}, ordFilter = "";
-  var ORD_ST = ["جديد", "بيتحضّر", "جاهز", "اتسلّم"];
+  var ORD_ST = ["جديد", "قيد التحضير", "جاهز", "تم التسليم"];
   var DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
   var bell = false, baseCounts = null, audioCtx = null, unseen = { res: 0, orders: 0 };
 
@@ -852,7 +852,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
   }
   function getRes() { return fetch(url(0), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { D.res = objs(t); return D.res; }); }
   function drawErr(name) {
-    var m = "تعذّر الاتصال بشيت جوجل دلوقتي، جرّبي تاني بعد شوية.";
+    var m = "تعذّر الاتصال بشيت جوجل الآن، حاول مرة أخرى بعد قليل.";
     ({ orders: "ordLine", menu: "menuLine", offers: "offLine", hours: "hrLine", reviews: "rvLine", stats: "stLine" }[name] || null) && line({ orders: "ordLine", menu: "menuLine", offers: "offLine", hours: "hrLine", reviews: "rvLine", stats: "stLine" }[name], m, true);
   }
   function draw(name) { ({ orders: dOrders, menu: dMenu, offers: dOffers, hours: dHours, reviews: dReviews, customers: dCust, stats: dStats, info: dInfo }[name] || function () { })(); }
@@ -878,7 +878,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
       shown++;
       var c = el("article", "booking" + (ordLocal.hasOwnProperty(o["رقم"]) ? " changed" : ""));
       var top = el("div", "top"), l = el("div"); l.appendChild(el("div", "name", "طلب #" + o["رقم"] + " — " + o["الاسم"])); l.appendChild(el("div", "phone", o["الموبايل"]));
-      top.appendChild(l); top.appendChild(el("span", "pill " + (st === "اتسلّم" ? "ok" : st === "جديد" ? "new" : "bad"), st)); c.appendChild(top);
+      top.appendChild(l); top.appendChild(el("span", "pill " + (st === "تم التسليم" ? "ok" : st === "جديد" ? "new" : "bad"), st)); c.appendChild(top);
       var m = el("div", "meta");
       [["الطلب", o["الطلب"]], ["الإجمالي", o["الإجمالي"] + " ر.س"], ["الوقت", o["التاريخ"] + " " + o["الوقت"]]].forEach(function (x) { var sp = el("span"); sp.appendChild(el("b", "", x[0] + ": ")); sp.appendChild(document.createTextNode(x[1])); m.appendChild(sp); });
       c.appendChild(m);
@@ -888,8 +888,8 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
       ch.appendChild(sel); var tg = el("span", "changed-tag", "معدّل"); ch.appendChild(tg); c.appendChild(ch);
       cards.appendChild(c);
     });
-    if (!shown) empty(cards, "مفيش طلبات بالحالة دي.");
-    line("ordLine", "تمت قراءة الشيت — " + list.length + " طلب · آخر تحديث " + nowHM());
+    if (!shown) empty(cards, "لا توجد طلبات بهذه الحالة.");
+    line("ordLine", "تمت قراءة الشيت — " + list.length + " طلبات · آخر تحديث " + nowHM());
   }
 
   /* ---------- المنيو ---------- */
@@ -915,7 +915,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
       [["كود الخصم", o["كود الخصم"]], ["نسبة الخصم", o["نسبة الخصم"] + "٪"], ["ينتهي", o["ينتهي"] || "من غير تاريخ"]].forEach(function (x) { var r = el("div", "row"); r.appendChild(el("span", "", x[0])); r.appendChild(el("span", "", x[1])); b.appendChild(r); });
       box.appendChild(b);
     });
-    if (!list.length) empty(box, "مفيش عروض في الشيت.");
+    if (!list.length) empty(box, "لا توجد عروض في الشيت.");
     line("offLine", list.filter(offerActive).length + " عرض شغّال من " + list.length + " · آخر تحديث " + nowHM());
   }
 
@@ -923,7 +923,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
   function closedToday() {
     var info = {}; (D.info || []).forEach(function (r) { info[r["الحقل"]] = r["القيمة"]; });
     var t = todayStr(), dn = DAYS[new Date().getDay()], why = "";
-    if (yes(info["مغلق النهاردة"])) why = info["رسالة الإغلاق"] || "مقفول النهاردة";
+    if (yes(info["مغلق النهاردة"])) why = info["رسالة الإغلاق"] || "مغلق اليوم";
     (D.hours || []).forEach(function (h) { if (h["اليوم"] === dn && yes(h["مغلق"])) why = why || ("مقفول يوم " + dn); });
     (D.hol || []).forEach(function (h) { if (h["التاريخ"] === t) why = why || ("إجازة: " + (h["السبب"] || "")); });
     return why;
@@ -935,7 +935,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
     hol.appendChild(el("h3", "", "الإجازات"));
     (D.hol || []).forEach(function (h) { var r = el("div", "row"); r.appendChild(el("span", "", h["التاريخ"])); r.appendChild(el("span", "", h["السبب"])); hol.appendChild(r); });
     var w = closedToday();
-    line("hrLine", w ? ("النهاردة: " + w) : ("النهاردة مفتوح · آخر تحديث " + nowHM()), !!w);
+    line("hrLine", w ? ("اليوم: " + w) : ("مفتوح اليوم · آخر تحديث " + nowHM()), !!w);
   }
 
   /* ---------- التقييمات ---------- */
@@ -950,14 +950,14 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
       if (real) { var o = el("div", "reply-out"); o.appendChild(el("b", "", "رد المطعم: ")); o.appendChild(document.createTextNode(real)); b.appendChild(o); }
       else if (rep) { var o2 = el("div", "reply-out"); o2.appendChild(el("b", "", "ردّك: ")); o2.appendChild(document.createTextNode(rep)); b.appendChild(o2); }
       else {
-        var f = el("div", "reply"), inp = el("input"); inp.placeholder = "اكتبي ردّك"; inp.setAttribute("aria-label", "رد على التقييم");
+        var f = el("div", "reply"), inp = el("input"); inp.placeholder = "اكتب ردّك"; inp.setAttribute("aria-label", "رد على التقييم");
         var bt = el("button", "", "رد"); bt.type = "button"; bt.addEventListener("click", function () { if (inp.value.trim()) { revLocal[i] = inp.value.trim(); dReviews(); } });
         f.appendChild(inp); f.appendChild(bt); b.appendChild(f);
       }
       box.appendChild(b);
     });
-    if (!list.length) empty(box, "مفيش تقييمات.");
-    line("rvLine", list.length + " تقييم · المتوسط " + (list.length ? (sum / list.length).toFixed(1) : "–") + " من 5 · آخر تحديث " + nowHM());
+    if (!list.length) empty(box, "لا توجد تقييمات.");
+    line("rvLine", list.length + " تقييمات · المتوسط " + (list.length ? (sum / list.length).toFixed(1) : "–") + " من 5 · آخر تحديث " + nowHM());
   }
 
   /* ---------- العملاء ---------- */
@@ -981,7 +981,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
       [["طلبات", c.orders], ["حجوزات", c.res], ["إجمالي الطلبات", c.spent + " ر.س"], ["آخر نشاط", c.last || "–"]].forEach(function (x) { var r = el("div", "row"); r.appendChild(el("span", "", x[0])); r.appendChild(el("span", "", String(x[1]))); b.appendChild(r); });
       box.appendChild(b);
     });
-    if (!list.length) empty(box, "مفيش عملاء مطابقين.");
+    if (!list.length) empty(box, "لا يوجد عملاء مطابقون.");
   }
   $("custSearch").addEventListener("input", dCust);
 
@@ -989,7 +989,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
   function bars(box, rows, suffix) {
     clear(box); var mx = 0; rows.forEach(function (r) { if (r[1] > mx) mx = r[1]; });
     rows.forEach(function (r) { var b = el("div", "bar"); b.appendChild(el("span", "nm", r[0])); var f = el("span", "fill"); f.style.width = Math.max(4, Math.round(r[1] / (mx || 1) * 50)) + "%"; b.appendChild(f); b.appendChild(el("span", "v", r[1] + (suffix || ""))); box.appendChild(b); });
-    if (!rows.length) empty(box, "لسه مفيش بيانات.");
+    if (!rows.length) empty(box, "لا توجد بيانات بعد.");
   }
   function dStats() {
     var os = D.orders || [], rs = D.res || [], dish = {}, days = {}, hours = {}, rev = 0;
@@ -1007,9 +1007,9 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
     bars($("stTop"), Object.keys(dish).map(function (k) { return [k, dish[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6), " ×");
     var dk = Object.keys(days).sort(); clear($("stDays"));
     dk.forEach(function (k) { var b = el("div", "bar"); b.appendChild(el("span", "nm", k)); b.appendChild(el("span", "v", "طلبات " + days[k][0] + " · حجوزات " + days[k][1])); $("stDays").appendChild(b); });
-    if (!dk.length) empty($("stDays"), "لسه مفيش بيانات.");
+    if (!dk.length) empty($("stDays"), "لا توجد بيانات بعد.");
     bars($("stHours"), Object.keys(hours).map(function (k) { return [String(k).padStart(2, "0") + ":00", hours[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6), "");
-    line("stLine", "من " + os.length + " طلب و" + rs.length + " حجز · آخر تحديث " + nowHM());
+    line("stLine", "من " + os.length + " طلبات و" + rs.length + " حجوزات · آخر تحديث " + nowHM());
   }
 
   /* ---------- المعلومات ---------- */
@@ -1021,7 +1021,7 @@ body{font-size:17px;background:radial-gradient(1200px 500px at 50% -200px,#14264
     [["رابط الشعار", "الشعار"], ["رابط الغلاف", "الغلاف"]].forEach(function (p) {
       var u = s(info[p[0]]), b = el("div", "box"); b.appendChild(el("h3", "", p[1]));
       if (/^https:\/\//.test(u)) { var i = el("img", "imgprev"); i.alt = p[1]; i.src = u; i.referrerPolicy = "no-referrer"; b.appendChild(i); }
-      else b.appendChild(el("p", "", "مفيش رابط صورة في الشيت. حطّي لينك الصورة في خانة «" + p[0] + "» وهتظهر هنا."));
+      else b.appendChild(el("p", "", "لا يوجد رابط صورة في الشيت. ضع رابط الصورة في خانة «" + p[0] + "» وستظهر هنا."));
       im.appendChild(b);
     });
   }
@@ -1062,19 +1062,19 @@ function u(g){return "https://docs.google.com/spreadsheets/d/"+SID+"/edit#gid="+
 if(/[?&]v=/.test(location.search)){var B=document.createElement("div");B.id="verBadge";B.textContent="إصدار 7";document.body.appendChild(B);}
 var NM={"338729080": "الطلبات", "0": "الورقة1 (الحجوزات)", "641822985": "المنيو", "1664447518": "العروض", "1606194356": "المواعيد", "1302554333": "الإجازات", "435423852": "المعلومات", "986872514": "التقييمات"};
 var C={
-res:["عدّلي الحجز أو حالته من الشيت.",[["تعديل الحجوزات في الشيت",0]]],
-orders:["غيّري «الحالة» في الشيت: جديد / بيتحضّر / جاهز / اتسلّم.",[["تعديل الطلبات في الشيت",338729080]]],
+res:["عدّل الحجز أو حالته من الشيت.",[["تعديل الحجوزات في الشيت",0]]],
+orders:["غيّر «الحالة» في الشيت: جديد / قيد التحضير / جاهز / تم التسليم.",[["تعديل الطلبات في الشيت",338729080]]],
 menu:["السعر والتصنيف، و«متوفر = لا» لو الطبق خلص.",[["تعديل المنيو في الشيت",641822985]]],
 offers:["«مفعّل» نعم / لا يشغّل العرض أو يوقّفه.",[["تعديل العروض في الشيت",1664447518]]],
 hours:["مواعيد كل يوم والإجازات. «مغلق النهاردة = نعم» في المعلومات.",[["تعديل المواعيد",1606194356],["تعديل الإجازات",1302554333],["مغلق النهاردة (المعلومات)",435423852]]],
-reviews:["اكتبي الرد في عمود «الرد».",[["تعديل التقييمات في الشيت",986872514]]],
+reviews:["اكتب الرد في عمود «الرد».",[["تعديل التقييمات في الشيت",986872514]]],
 customers:["بتتجمّع تلقائي من الطلبات والحجوزات.",[["شيت الطلبات",338729080],["شيت الحجوزات",0]]],
 stats:["بتتحسب تلقائي من الطلبات والحجوزات.",[["شيت الطلبات",338729080],["شيت الحجوزات",0]]],
 info:["الاسم والهاتف والعنوان والسوشيال والصور.",[["تعديل المعلومات في الشيت",435423852]]]
 };
 Object.keys(C).forEach(function(k){var p=document.getElementById("pane-"+k);if(!p||p.querySelector(".editbar"))return;
 var b=document.createElement("div");b.className="editbar";var h=document.createElement("p");h.className="hint";h.textContent=C[k][0];b.appendChild(h);
-var r=document.createElement("div");r.className="tools-row";C[k][1].forEach(function(x){var a=document.createElement("a");a.className="btn-line";a.target="_blank";a.rel="noopener";a.href=u(x[1]);a.textContent="افتحي تبويب: "+NM[x[1]]+" ↗";r.appendChild(a)});b.appendChild(r);p.insertBefore(b,p.firstChild)});
+var r=document.createElement("div");r.className="tools-row";C[k][1].forEach(function(x){var a=document.createElement("a");a.className="btn-line";a.target="_blank";a.rel="noopener";a.href=u(x[1]);a.textContent="افتح تبويب: "+NM[x[1]]+" ↗";r.appendChild(a)});b.appendChild(r);p.insertBefore(b,p.firstChild)});
 })();
 </script>
 </body>
