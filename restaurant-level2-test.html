@@ -715,7 +715,7 @@ function bar(id,txt,css){var old=document.getElementById(id);if(old)old.parentNo
 function render(){
  var inf=info(),t=today(),dn=DAYS[new Date().getDay()];rewriteWA();
  var off=null;(D.offers||[]).forEach(function(o){if(!off&&yes(o["مفعّل"])&&(!o["ينتهي"]||o["ينتهي"]>=t))off=o});
- var txt="";if(off){txt="🎁 "+off["العنوان"]+(off["النص"]?" — "+off["النص"]:"");if(off["كود الخصم"])txt+=" · كود: "+off["كود الخصم"]}
+ var txt="";if(off){txt="🎁 "+off["العنوان"]+(off["النص"]?" — "+off["النص"]:"");if(off["كود الخصم"]&&txt.indexOf(off["كود الخصم"])<0)txt+=" · كود: "+off["كود الخصم"]}
  bar("offerBanner",txt,"background:#e8b84b;color:#1b2438;text-align:center;font-weight:800;padding:10px 14px;font-size:15px;line-height:1.6");
  var why="";if(yes(inf["مغلق النهاردة"]))why=inf["رسالة الإغلاق"]||"إحنا مقفولين النهاردة";
  (D.hours||[]).forEach(function(h){if(!why&&h["اليوم"]===dn&&yes(h["مغلق"]))why="إحنا مقفولين النهاردة ("+dn+")، وهنفتح بكرة بإذن الله"});
@@ -728,7 +728,7 @@ function render(){
    if(ks.length===1&&!cl)p[0].textContent="يوميًا من "+op[0]["من"]+" إلى "+op[0]["إلى"];
    else if(ks.length===1)p[0].textContent="من "+op[0]["من"]+" إلى "+op[0]["إلى"]+" (مقفول: "+D.hours.filter(function(h){return yes(h["مغلق"])}).map(function(h){return h["اليوم"]}).join("، ")+")";
    else p[0].textContent=D.hours.map(function(h){return h["اليوم"]+" "+(yes(h["مغلق"])?"مغلق":h["من"]+"-"+h["إلى"])}).join(" · ")}
-  if(k==="واتساب"&&inf["الهاتف"]&&p[0]){p[0].textContent=inf["الهاتف"]+" (رقم تجريبي)";p[0].style.direction="ltr";p[0].style.textAlign="right"}
+  if(k==="واتساب"&&inf["الهاتف"]&&p[0]){p[0].textContent=inf["الهاتف"]+(inf["الهاتف"].indexOf("تجريبي")<0?" (رقم تجريبي)":"");p[0].style.direction="ltr";p[0].style.textAlign="right"}
  });
  [].forEach.call(document.querySelectorAll('a[href*="wa.me/966500000000"]'),function(a){if(WA!=="966500000000")a.href=a.href.replace("wa.me/966500000000","wa.me/"+WA)});
  var dp=document.getElementById("depot");if(dp&&dp.getAttribute("data-href")&&WA!=="966500000000")dp.setAttribute("data-href",dp.getAttribute("data-href").replace("wa.me/966500000000","wa.me/"+WA));
